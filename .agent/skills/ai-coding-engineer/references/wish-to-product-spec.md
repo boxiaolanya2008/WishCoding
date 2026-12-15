@@ -75,6 +75,22 @@ Every in-scope capability needs an acceptance check that runs without the extern
 - **Inspection checks**: for persistent state, verify the file or record exists with expected content after the action.
 
 Record each as `check → command → result`. A capability without a runnable check stays unverified no matter how good the code looks.
+
+### Acceptance check patterns by capability class
+
+| Capability class | Runnable check pattern |
+|---|---|
+| Interactive input/output | Pipe a scripted input sequence; assert prompts appeared in order and the process exits cleanly |
+| Streaming output | Local fake server emitting chunked responses; assert tokens arrive incrementally and in order, not only at the end |
+| Tool execution loop | Fake server requests a tool call; assert the side effect occurred and the tool result was fed back |
+| Permission gates | Pipe a denial answer; assert the target file is unmodified (content and timestamp) and the denial was reported back |
+| Persistent state / resume | Perform an action, restart the process, assert the state file exists with expected content |
+| Context/instruction loading | Place a fixture instruction file in the workspace; assert its content reaches the model request (fake-server echo or debug dump) |
+| Undo / checkpoints | Mutate a file, trigger restore, assert content reverts exactly |
+| Extension mechanisms (plugins/hooks/protocols) | Register a fixture extension; assert discovery, invocation, and graceful failure on a broken fixture |
+| Destructive-command safety | Offer a command matching the deny patterns; assert refusal without execution even when approval is granted |
+
+Pick the pattern that matches the capability, adapt paths to the target project, and record the executed result. An unrunnable check is a gap, not a pass.
 ## Step 5: Report parity honestly
 
 ```
