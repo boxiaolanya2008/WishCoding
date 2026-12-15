@@ -29,7 +29,6 @@ Why: support files carry the actual constraints — approval gates, acceptance c
 | prompt-researcher | [prompt-researcher/SKILL.md](prompt-researcher/SKILL.md) | 从一手来源发现提示词/技能资源 |
 | security-and-permissions-reviewer | [security-and-permissions-reviewer/SKILL.md](security-and-permissions-reviewer/SKILL.md) | 权限、威胁、安全边界审查 |
 | ui-platform-conventions | [ui-platform-conventions/SKILL.md](ui-platform-conventions/SKILL.md) | 界面类变更的平台与无障碍约定 |
-| figma-canvas-landing | [figma-canvas-landing/SKILL.md](figma-canvas-landing/SKILL.md) | 做 Figma 画布风落地页（米白画布/参考线/选择框/协作光标/渐次显现），令牌已对照 winc.si 实测 |
 
 ## 使用顺序 / How to apply
 
