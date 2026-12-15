@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>许愿式编程技能包 · wish-coding-skills</title>
 <style>
-:root{--cream:#f7f5ef;--ink:#2b2924;--muted:#8f897b;--guide:#ff6b4a;--sel:#2196f3;--num:#e0532f;--card:#fffefb;--line:rgba(43,41,36,.12)}
+:root{--cream:#f7f6f1;--ink:#1a1a18;--muted:#5f5f59;--guide:#cf3f2c;--sel:#2f4fb8;--num:#cf3f2c;--card:#fbfaf7;--line:rgba(26,26,24,.14)}
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--cream);color:var(--ink);font-family:"Source Han Serif SC","Noto Serif SC","Songti SC",SimSun,Georgia,serif;line-height:1.9;overflow-x:hidden}
-mono,.mono{font-family:Consolas,"Courier New",monospace}
+body{background:var(--cream);color:var(--ink);font-family:"Newsreader Variable","Songti SC","Noto Serif CJK SC","Source Han Serif SC","Noto Serif SC",Georgia,serif;line-height:1.9;overflow-x:hidden}
+.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
 /* 画布装饰 */
 .deco{position:fixed;inset:0;pointer-events:none;z-index:0}
 .vline{position:absolute;top:0;bottom:0;width:1px;background:var(--guide);opacity:.5}
 .vline.v1{left:29%}.vline.v2{left:2px}
-.hatch{position:absolute;top:0;bottom:0;width:52px;background:repeating-linear-gradient(45deg,transparent 0 5px,rgba(43,41,36,.06) 5px 6px)}
+.hatch{position:absolute;top:0;bottom:0;width:52px;background:repeating-linear-gradient(135deg,rgba(26,26,24,.12) 0 1px,transparent 1px 7px)}
 .hatch.h1{left:calc(29% - 52px)}.hatch.h2{left:2px;width:0}
 .hline{position:absolute;left:0;right:0;top:118px;height:1px;background:var(--guide);opacity:.5}
 /* 工具条 */
@@ -45,7 +45,7 @@ h2{font-size:30px;font-weight:600;letter-spacing:1px;margin:8px 0 6px}
 .big{font-size:56px;font-weight:600;color:var(--num);line-height:1.1}
 .big small{font-size:20px;color:var(--ink);font-weight:400;margin-left:4px}
 .card p{font-size:15px;color:#55504a}
-.scale{display:flex;margin-top:18px;border-top:1px solid var(--line);padding-top:8px;font:11.5px Consolas,monospace;color:var(--muted);justify-content:space-between}
+.scale{display:flex;margin-top:18px;border-top:1px solid var(--line);padding-top:8px;font:11.5px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color:var(--muted);justify-content:space-between}
 .track{height:7px;background:#ece8df;border-radius:4px;margin-top:14px;position:relative;overflow:hidden}
 .track .fill{position:absolute;left:0;top:0;bottom:0;background:var(--num);border-radius:4px;width:0;transition:width 1.2s ease .4s}
 .card.in .track .fill{width:var(--w,30%)}
@@ -54,10 +54,10 @@ h2{font-size:30px;font-weight:600;letter-spacing:1px;margin:8px 0 6px}
 .graph li{display:flex;align-items:baseline;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
 .graph li:last-child{border-bottom:none}
 .graph .dot{width:9px;height:9px;border-radius:50%;flex:none;transform:translateY(-1px)}
-.graph .h{font:12px Consolas,monospace;color:var(--muted);flex:none;width:64px}
-.graph .chip{font:11px Consolas,monospace;background:#efece4;padding:1px 8px;border-radius:5px;color:var(--muted)}
+.graph .h{font:12px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color:var(--muted);flex:none;width:64px}
+.graph .chip{font:11px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:#efece4;padding:1px 8px;border-radius:5px;color:var(--muted)}
 /* 文件树 */
-.tree{font:13.5px/2 Consolas,monospace;margin-top:10px}
+.tree{font:13.5px/2 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;margin-top:10px}
 .tree .row{padding:1px 10px;border-radius:6px}
 .tree .row.hl{background:#e8f1fb;color:#1d6fb8}
 .tree .indent{display:inline-block;width:22px}
@@ -70,9 +70,9 @@ h2{font-size:30px;font-weight:600;letter-spacing:1px;margin:8px 0 6px}
 .swatches{display:flex;gap:8px;margin:10px 0 4px}
 .swatches i{width:16px;height:16px;border-radius:50%;display:block}
 /* 显现动画 */
-.rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.rv{opacity:0;transform:translateY(18px) scale(.97);transition:opacity .46s cubic-bezier(.33,1,.68,1),transform .46s cubic-bezier(.33,1,.68,1)}
 .rv.in{opacity:1;transform:none}
-footer{margin:90px 0 0;padding:26px 0 60px;border-top:1px solid var(--line);color:var(--muted);font:12.5px Consolas,monospace}
+footer{margin:90px 0 0;padding:26px 0 60px;border-top:1px solid var(--line);color:var(--muted);font:12.5px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
 @media (max-width:820px){main{margin-left:0;padding:0 22px}.vline.v1,.hatch.h1{display:none}}
 </style>
 </head>
@@ -85,7 +85,7 @@ footer{margin:90px 0 0;padding:26px 0 60px;border-top:1px solid var(--line);colo
 <main>
 <p class="sec-label rv" style="margin-top:46px">技能集合 · .agent/skills/</p>
 <h1 class="rv selbox" style="transition-delay:.1s;margin-bottom:40px"><span class="fr"><i></i><i></i><i></i><i></i></span>许愿式编程技能包<span class="dimlab">286 × 41</span></h1>
-<p class="sub rv" style="transition-delay:.25s">12 个技能目录 + 1 个主入口。主入口规定读取顺序，每个技能把「何时用、怎么干、哪里不能碰」写成完整目录。代理读完整个目录才允许动手。</p>
+<p class="sub rv" style="transition-delay:.25s">13 个技能目录 + 1 个主入口。主入口规定读取顺序，每个技能把「何时用、怎么干、哪里不能碰」写成完整目录。代理读完整个目录才允许动手。</p>
 </main>
 <main style="padding-top:0">
 <p class="sec-label rv">核心规则</p>
@@ -95,13 +95,13 @@ footer{margin:90px 0 0;padding:26px 0 60px;border-top:1px solid var(--line);colo
 </main>
 <main style="padding-top:0">
 <p class="sec-label rv">规模</p>
-<div class="card rv" style="display:flex;gap:60px;flex-wrap:wrap"><div><span class="kick">01 · 技能</span><div class="big">12<small>个</small></div><p>独立技能目录，各带触发条件</p></div><div><span class="kick">02 · 文件</span><div class="big">31<small>个</small></div><p>入口 + 支持文件，无孤儿</p></div><div><span class="kick">03 · 规则</span><div class="big">1<small>条</small></div><p>读完立即续读，硬规则</p></div></div>
+<div class="card rv" style="display:flex;gap:60px;flex-wrap:wrap"><div><span class="kick">01 · 技能</span><div class="big">13<small>个</small></div><p>独立技能目录，各带触发条件</p></div><div><span class="kick">02 · 文件</span><div class="big">36<small>个</small></div><p>入口 + 支持文件，无孤儿</p></div><div><span class="kick">03 · 规则</span><div class="big">1<small>条</small></div><p>读完立即续读，硬规则</p></div></div>
 </main>
 <main style="padding-top:0">
 <p class="sec-label rv">读取链</p>
 <h2 class="rv">一环断链，技能未加载</h2>
 <div class="card rv"><span class="kick">链</span>
-<ul class="graph"><li><span class="dot" style="background:#e0532f"></span><span class="h">entry</span><b>主入口 SKILL.md</b><span class="chip">wish-coding-skills</span><span style="color:var(--muted)">必读规则置顶</span></li><li><span class="dot" style="background:#2196f3"></span><span class="h">select</span>按触发条件选技能<span style="color:var(--muted)">索引 12 行</span></li><li><span class="dot" style="background:#3d9a6c"></span><span class="h">read</span>技能 SKILL.md<span style="color:var(--muted)">Purpose / Workflow / Safety</span></li><li><span class="dot" style="background:#d9a05b"></span><span class="h">expand</span>立即读全部支持文件<span class="chip">references/ checklists/</span></li><li><span class="dot" style="background:#8e6cc6"></span><span class="h">apply</span>应用技能<span style="color:var(--muted)">重叠时按更严规则</span></li></ul></div>
+<ul class="graph"><li><span class="dot" style="background:#cf3f2c"></span><span class="h">entry</span><b>主入口 SKILL.md</b><span class="chip">wish-coding-skills</span><span style="color:var(--muted)">必读规则置顶</span></li><li><span class="dot" style="background:#2196f3"></span><span class="h">select</span>按触发条件选技能<span style="color:var(--muted)">索引 12 行</span></li><li><span class="dot" style="background:#4c7e37"></span><span class="h">read</span>技能 SKILL.md<span style="color:var(--muted)">Purpose / Workflow / Safety</span></li><li><span class="dot" style="background:#d9a532"></span><span class="h">expand</span>立即读全部支持文件<span class="chip">references/ checklists/</span></li><li><span class="dot" style="background:#6b55b3"></span><span class="h">apply</span>应用技能<span style="color:var(--muted)">重叠时按更严规则</span></li></ul></div>
 <div class="card rv selbox" style="transition-delay:.2s"><span class="fr"><i></i><i></i><i></i><i></i></span><span class="dimlab" style="left:34%">294 × 117</span><span class="kick">技能目录</span>
 <div class="tree"><div class="row"><span class="fold">▾</span> .agent/skills/</div><div class="row hl">  SKILL.md  <span style="color:var(--muted)">← 主入口，先读这个</span></div><div class="row"><span class="fold">▾</span> ai-coding-engineer/</div><div class="row">  SKILL.md</div><div class="row"><span class="fold">▾</span>  references/</div><div class="row hl">    wish-to-product-spec.md  <span style="color:var(--muted)">← 一句话→同款产品</span></div><div class="row">    engineering-loop.md</div><div class="row"><span class="fold">▸</span>  …其余 11 个技能目录</div></div></div>
 </main>
@@ -113,9 +113,9 @@ footer{margin:90px 0 0;padding:26px 0 60px;border-top:1px solid var(--line);colo
 </main>
 <main style="padding-top:0">
 <p class="sec-label rv">两种读法</p>
-<div class="card rv"><h2 style="font-size:24px">完整读法</h2><p>逐目录读完全部文件。约束最全，适合第一次接触或安全敏感任务。</p><div class="swatches"><i style="background:#4a4a48"></i><i style="background:#b9b5ac"></i><i style="background:#d9a05b"></i><i style="background:#7fb7c9"></i><i style="background:#7fae8c"></i><i style="background:#c9a3c4"></i><i style="background:#8fb4d9"></i></div></div>
-<div class="card rv" style="transition-delay:.15s"><h2 style="font-size:24px">按需读法</h2><p>只读命中技能的目录。快，但必须确认支持文件里没有漏掉审批门。</p><div class="swatches"><i style="background:#55524b"></i><i style="background:#a8a49b"></i><i style="background:#e07856"></i><i style="background:#93c2d1"></i><i style="background:#93bda2"></i><i style="background:#d3b3cf"></i><i style="background:#a3c4e3"></i></div></div>
-<footer class="rv">wish-coding-skills · 主入口 + 12 技能目录 · 读完整条链才算加载完成</footer>
+<div class="card rv"><h2 style="font-size:24px">完整读法</h2><p>逐目录读完全部文件。约束最全，适合第一次接触或安全敏感任务。</p><div class="swatches"><i style="background:#1a1a18"></i><i style="background:#8c9b3c"></i><i style="background:#4c7e37"></i><i style="background:#d9a532"></i><i style="background:#b5652a"></i><i style="background:#cf3f2c"></i><i style="background:#2f4fb8"></i></div></div>
+<div class="card rv" style="transition-delay:.15s"><h2 style="font-size:24px">按需读法</h2><p>只读命中技能的目录。快，但必须确认支持文件里没有漏掉审批门。</p><div class="swatches"><i style="background:#5f5f59"></i><i style="background:#6b55b3"></i><i style="background:#de7c93"></i><i style="background:#2f5a2e"></i><i style="background:#8e2a24"></i><i style="background:#1e2f7e"></i><i style="background:#d9a532"></i></div></div>
+<footer class="rv">wish-coding-skills · 主入口 + 13 技能目录 · 读完整条链才算加载完成</footer>
 </main>
 <script>
 const io = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: 0.12 });
