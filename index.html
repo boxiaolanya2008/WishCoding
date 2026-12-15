@@ -3,78 +3,123 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>wish-coding-skills · 主入口讲解</title>
+<title>许愿式编程技能包 · wish-coding-skills</title>
 <style>
-:root{--cream:#f6f4ee;--ink:#21201c;--muted:#8a8578;--guide:#ff6b4a;--sel:#0d99ff;--tag:#7a7668}*{margin:0;padding:0;box-sizing:border-box}body{background:var(--cream);color:var(--ink);font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;line-height:1.8;overflow-x:hidden}/* ── 画布装饰层：参考 Figma 画布 ── */.canvas-deco{position:fixed;inset:0;pointer-events:none;z-index:0}.vline{position:absolute;top:0;bottom:0;width:1px;background:var(--guide);opacity:.55}.vline.l{left:11%}.vline.r{right:11%}.hline{position:absolute;left:0;right:0;top:120px;height:1px;background:var(--guide);opacity:.55}.hatch{position:absolute;top:0;bottom:0;width:56px;background:repeating-linear-gradient(45deg,transparent 0 5px,rgba(33,32,28,.07) 5px 6px)}.hatch.l{left:calc(11% - 56px)}.hatch.r{right:calc(11% - 56px)}/* ── 顶部工具条 ── */.toolbar{position:fixed;top:18px;right:26px;display:flex;gap:14px;align-items:center;z-index:5;opacity:.75}.toolbar svg{width:17px;height:17px;fill:none;stroke:var(--ink);stroke-width:1.4}/* ──  multiplayer 光标 ── */.cursor{position:fixed;z-index:4;pointer-events:none;animation:drift 9s ease-in-out infinite alternate}.cursor .ctag{position:absolute;left:12px;top:14px;color:#fff;font-size:10.5px;padding:1px 7px;border-radius:4px 10px 10px 10px;white-space:nowrap}.c0{left:16%;top:30%}.c1{left:64%;top:22%;animation-delay:-2s}.c2{left:46%;top:52%;animation-delay:-4s}.c3{left:28%;top:70%;animation-delay:-1s}.c4{left:76%;top:60%;animation-delay:-6s}.c5{left:54%;top:82%;animation-delay:-3s}@keyframes drift{0%{transform:translate(0,0)}25%{transform:translate(38px,-24px)}50%{transform:translate(-14px,30px)}75%{transform:translate(26px,12px)}100%{transform:translate(-30px,-18px)}}/* ── 内容 ── */main{position:relative;z-index:2;max-width:860px;margin:0 auto;padding:60px 28px 90px}.rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}/* 选择框样式 */.sel{position:relative;border:1.2px solid var(--sel);border-radius:2px;background:#fff}.sel .handles i{position:absolute;width:7px;height:7px;background:#fff;border:1.4px solid var(--sel);border-radius:1px}.sel .handles i:nth-child(1){left:-4px;top:-4px}.sel .handles i:nth-child(2){right:-4px;top:-4px}.sel .handles i:nth-child(3){left:-4px;bottom:-4px}.sel .handles i:nth-child(4){right:-4px;bottom:-4px}.sel .dim{position:absolute;left:-1px;bottom:-22px;background:var(--sel);color:#fff;font:10.5px/1.5 Consolas,monospace;padding:1px 7px;border-radius:0 0 5px 5px}.nametag{display:inline-block;background:var(--tag);color:#fff;font-size:11px;padding:2px 9px;border-radius:5px;margin-bottom:14px}/* hero */h1{font-size:34px;font-weight:700;letter-spacing:-.5px;margin:10px 0 14px}.hero-sub{color:var(--muted);max-width:640px}.hero-meta{font:12.5px Consolas,monospace;color:var(--tag);margin-top:18px}/* 区块 */h2{font-size:20px;margin:64px 0 6px}h2 .no{font:12px Consolas,monospace;color:var(--guide);margin-right:8px}.lead{color:var(--muted);margin-bottom:22px;max-width:680px}.rulebox{padding:16px 20px;margin:14px 0}.rulebox b{color:var(--sel)}.rulebox p{font-size:14px}/* 技能卡片 */.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px 18px;margin-top:30px}.card{padding:16px 18px 20px}.card b{font:600 13.5px Consolas,monospace;color:var(--sel);word-break:break-all}.card .trig{font-size:13px;margin-top:8px}.card .files{font-size:12px;color:var(--muted);margin-top:6px}/* skill 链 */.chain{display:flex;flex-wrap:wrap;gap:34px 12px;align-items:flex-start;margin-top:34px}.chain-node{padding:14px 18px 18px;min-width:170px}.chain-node b{display:block;font-size:14px}.chain-node span{display:block;font-size:12px;color:var(--muted);margin-top:4px}.chain-arrow{align-self:center;font-size:20px;color:var(--guide);margin-top:-14px}/* 愿望管线 */.wishline{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:26px}.wchip{border:1px solid var(--guide);color:var(--ink);background:#fff;border-radius:999px;padding:4px 14px;font-size:13px}.warr{color:var(--guide)}/* 使用顺序 */ol.steps{padding-left:22px;margin-top:14px}ol.steps li{margin:8px 0;font-size:14.5px}footer{margin-top:80px;padding-top:18px;border-top:1px solid rgba(33,32,28,.15);color:var(--muted);font-size:12.5px;font:12.5px Consolas,monospace}@media (max-width:720px){.vline.l,.vline.r,.hatch{display:none}}</style>
+:root{--cream:#f7f5ef;--ink:#2b2924;--muted:#8f897b;--guide:#ff6b4a;--sel:#2196f3;--num:#e0532f;--card:#fffefb;--line:rgba(43,41,36,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--cream);color:var(--ink);font-family:"Source Han Serif SC","Noto Serif SC","Songti SC",SimSun,Georgia,serif;line-height:1.9;overflow-x:hidden}
+mono,.mono{font-family:Consolas,"Courier New",monospace}
+/* 画布装饰 */
+.deco{position:fixed;inset:0;pointer-events:none;z-index:0}
+.vline{position:absolute;top:0;bottom:0;width:1px;background:var(--guide);opacity:.5}
+.vline.v1{left:29%}.vline.v2{left:2px}
+.hatch{position:absolute;top:0;bottom:0;width:52px;background:repeating-linear-gradient(45deg,transparent 0 5px,rgba(43,41,36,.06) 5px 6px)}
+.hatch.h1{left:calc(29% - 52px)}.hatch.h2{left:2px;width:0}
+.hline{position:absolute;left:0;right:0;top:118px;height:1px;background:var(--guide);opacity:.5}
+/* 工具条 */
+.tools{position:fixed;top:16px;right:24px;display:flex;gap:16px;z-index:6;opacity:.7}
+.tools svg{width:16px;height:16px;fill:none;stroke:var(--ink);stroke-width:1.3}
+/* 光标 */
+.cur{position:fixed;z-index:5;pointer-events:none;animation:drift 10s ease-in-out infinite alternate}
+.cur .tag{position:absolute;left:11px;top:13px;color:#fff;font-size:10.5px;font-family:Consolas,monospace;padding:1px 7px;border-radius:4px 9px 9px 9px;white-space:nowrap}
+.q0{left:63%;top:58%}.q1{left:36%;top:30%;animation-delay:-3s}.q2{left:78%;top:76%;animation-delay:-6s}
+@keyframes drift{0%{transform:translate(0,0)}30%{transform:translate(42px,-28px)}55%{transform:translate(-18px,34px)}80%{transform:translate(30px,10px)}100%{transform:translate(-26px,-20px)}}
+/* 版式 */
+main{position:relative;z-index:2;margin-left:29%;padding:0 6vw 0 44px;max-width:1000px}
+.sec-label{font-size:13.5px;color:var(--muted);margin:70px 0 2px}
+h1{font-size:44px;font-weight:600;letter-spacing:1px;line-height:1.35;margin:6px 0 10px}
+h2{font-size:30px;font-weight:600;letter-spacing:1px;margin:8px 0 6px}
+.sub{color:var(--muted);font-size:15.5px;max-width:560px}
+/* 选择框 */
+.selbox{position:relative;display:inline-block}
+.selbox .fr{position:absolute;inset:-7px;border:1.3px solid var(--sel);border-radius:1px;opacity:0;transform:scale(1.04);transition:opacity .5s ease .5s,transform .5s ease .5s;pointer-events:none}
+.selbox.in .fr{opacity:1;transform:none}
+.selbox .fr i{position:absolute;width:7px;height:7px;background:#fff;border:1.3px solid var(--sel)}
+.selbox .fr i:nth-child(1){left:-4px;top:-4px}.selbox .fr i:nth-child(2){right:-4px;top:-4px}
+.selbox .fr i:nth-child(3){left:-4px;bottom:-4px}.selbox .fr i:nth-child(4){right:-4px;bottom:-4px}
+.dimlab{position:absolute;left:50%;transform:translateX(-50%);bottom:-30px;background:var(--sel);color:#fff;font:11px/1.6 Consolas,monospace;padding:1px 9px;border-radius:4px;white-space:nowrap;opacity:0;transition:opacity .4s ease .9s}
+.selbox.in .dimlab{opacity:1}
+/* 卡片 */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 14px rgba(43,41,36,.05);padding:30px 34px;margin:26px 0;position:relative}
+.card .kick{display:inline-block;background:#efece4;color:var(--muted);font-size:12.5px;font-family:Consolas,monospace;padding:2px 10px;border-radius:6px;margin-bottom:14px}
+.big{font-size:56px;font-weight:600;color:var(--num);line-height:1.1}
+.big small{font-size:20px;color:var(--ink);font-weight:400;margin-left:4px}
+.card p{font-size:15px;color:#55504a}
+.scale{display:flex;margin-top:18px;border-top:1px solid var(--line);padding-top:8px;font:11.5px Consolas,monospace;color:var(--muted);justify-content:space-between}
+.track{height:7px;background:#ece8df;border-radius:4px;margin-top:14px;position:relative;overflow:hidden}
+.track .fill{position:absolute;left:0;top:0;bottom:0;background:var(--num);border-radius:4px;width:0;transition:width 1.2s ease .4s}
+.card.in .track .fill{width:var(--w,30%)}
+/* 提交图式列表 */
+.graph{list-style:none;margin-top:10px}
+.graph li{display:flex;align-items:baseline;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.graph li:last-child{border-bottom:none}
+.graph .dot{width:9px;height:9px;border-radius:50%;flex:none;transform:translateY(-1px)}
+.graph .h{font:12px Consolas,monospace;color:var(--muted);flex:none;width:64px}
+.graph .chip{font:11px Consolas,monospace;background:#efece4;padding:1px 8px;border-radius:5px;color:var(--muted)}
+/* 文件树 */
+.tree{font:13.5px/2 Consolas,monospace;margin-top:10px}
+.tree .row{padding:1px 10px;border-radius:6px}
+.tree .row.hl{background:#e8f1fb;color:#1d6fb8}
+.tree .indent{display:inline-block;width:22px}
+.tree .fold{color:var(--muted)}
+/* 管线 */
+.pipe{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.pchip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 14px;font-size:13px}
+.parr{color:var(--guide);font-size:14px}
+/* 读法 */
+.swatches{display:flex;gap:8px;margin:10px 0 4px}
+.swatches i{width:16px;height:16px;border-radius:50%;display:block}
+/* 显现动画 */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+footer{margin:90px 0 0;padding:26px 0 60px;border-top:1px solid var(--line);color:var(--muted);font:12.5px Consolas,monospace}
+@media (max-width:820px){main{margin-left:0;padding:0 22px}.vline.v1,.hatch.h1{display:none}}
+</style>
 </head>
 <body>
-<div class="canvas-deco"><div class="hatch l"></div><div class="hatch r"></div><div class="vline l"></div><div class="vline r"></div><div class="hline"></div></div>
-<div class="toolbar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18"/></svg><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></svg><svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3 19.5c.5.1.7-.2.7-.5v-2c-2.8.6-3.4-1.1-3.4-1.1-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.7-1.4-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 .1-2.7.9-.3 1.5-1 1.5-1s1.8 1.4 4.2 1.4 4.2-1.4 4.2-1.4.6.7.1 2.7c.9.7.1 1.6.1 2.7 0 3.9-2.4 4.8-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></div>
-      <div class="cursor c0"><span class="ctag" style="background:#e5484d">Noa</span><svg width="15" height="17" viewBox="0 0 15 17"><path d="M0 0 L14 7 L7 8.5 L4.5 16 Z" fill="#e5484d" stroke="white" stroke-width="1"/></svg></div>
-      <div class="cursor c1"><span class="ctag" style="background:#0d99ff">Rui</span><svg width="15" height="17" viewBox="0 0 15 17"><path d="M0 0 L14 7 L7 8.5 L4.5 16 Z" fill="#0d99ff" stroke="white" stroke-width="1"/></svg></div>
-      <div class="cursor c2"><span class="ctag" style="background:#30a46c">Tess</span><svg width="15" height="17" viewBox="0 0 15 17"><path d="M0 0 L14 7 L7 8.5 L4.5 16 Z" fill="#30a46c" stroke="white" stroke-width="1"/></svg></div>
-      <div class="cursor c3"><span class="ctag" style="background:#f5a623">Kai</span><svg width="15" height="17" viewBox="0 0 15 17"><path d="M0 0 L14 7 L7 8.5 L4.5 16 Z" fill="#f5a623" stroke="white" stroke-width="1"/></svg></div>
-      <div class="cursor c4"><span class="ctag" style="background:#8e4ec6">Mei</span><svg width="15" height="17" viewBox="0 0 15 17"><path d="M0 0 L14 7 L7 8.5 L4.5 16 Z" fill="#8e4ec6" stroke="white" stroke-width="1"/></svg></div>
-      <div class="cursor c5"><span class="ctag" style="background:#e93d82">阿审</span><svg width="15" height="17" viewBox="0 0 15 17"><path d="M0 0 L14 7 L7 8.5 L4.5 16 Z" fill="#e93d82" stroke="white" stroke-width="1"/></svg></div>
+<div class="deco"><div class="hatch h1"></div><div class="vline v1"></div><div class="hline"></div></div>
+<div class="tools"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18"/></svg><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></svg><svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3 19.5c.5.1.7-.2.7-.5v-2c-2.8.6-3.4-1.1-3.4-1.1-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.7-1.4-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 .1-2.7.9-.3 1.5-1 1.5-1s1.8 1.4 4.2 1.4 4.2-1.4 4.2-1.4.6.7.1 2.7c.9.7.1 1.6.1 2.7 0 3.9-2.4 4.8-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></div>
+<div class="cur q0"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M0 0L13 6.5L6.5 8L4 15Z" fill="#e07856" stroke="#fff" stroke-width="1"/></svg><span class="tag" style="background:#e07856">愿</span></div>
+<div class="cur q1"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M0 0L13 6.5L6.5 8L4 15Z" fill="#d9a05b" stroke="#fff" stroke-width="1"/></svg><span class="tag" style="background:#d9a05b">链</span></div>
+<div class="cur q2"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M0 0L13 6.5L6.5 8L4 15Z" fill="#3d5a45" stroke="#fff" stroke-width="1"/></svg><span class="tag" style="background:#3d5a45">ELi</span></div>
 <main>
-<div class="nametag rv in">wish-coding-skills</div>
-<h1 class="rv in" style="transition-delay:.15s">这套 skill 是干什么的？</h1>
-<p class="hero-sub rv in" style="transition-delay:.3s">一个给 AI 代理用的技能集合：12 个技能目录 + 1 个主入口。主入口规定读取顺序，每个技能把「什么时候用、按什么流程干、哪里不能碰」写成完整的文件目录。代理读完整个目录才允许动手。</p>
-<p class="hero-meta rv in" style="transition-delay:.45s">.agent/skills/ · 12 skills · 31 files · master entry: SKILL.md</p>
+<p class="sec-label rv" style="margin-top:46px">技能集合 · .agent/skills/</p>
+<h1 class="rv selbox" style="transition-delay:.1s;margin-bottom:40px"><span class="fr"><i></i><i></i><i></i><i></i></span>许愿式编程技能包<span class="dimlab">286 × 41</span></h1>
+<p class="sub rv" style="transition-delay:.25s">12 个技能目录 + 1 个主入口。主入口规定读取顺序，每个技能把「何时用、怎么干、哪里不能碰」写成完整目录。代理读完整个目录才允许动手。</p>
 </main>
 <main style="padding-top:0">
-<h2 class="rv"><span class="no">01</span>核心规则：读完就续读</h2>
-<p class="lead rv">这个集合最容易被做错的地方：只读入口文件就开工。主 SKILL.md 把规则写死在读完它的下一瞬间。</p>
-<div class="rulebox sel rv"><div class="handles"><i></i><i></i><i></i><i></i></div><div class="dim">640 × 96</div><p><b>必读规则</b>：读完本文件后，<b>立即</b>读取索引列出的全部文件——每个适用技能的整个目录（SKILL.md + references/ + checklists/），不是只读入口。</p></div>
-<div class="rulebox sel rv" style="transition-delay:.15s"><div class="handles"><i></i><i></i><i></i><i></i></div><div class="dim">640 × 88</div><p><b>为什么</b>：约束都藏在支持文件里——审批门、验收检查、迁移步骤、威胁审查。入口只是摘要；停在入口上等于没加载技能。</p></div>
+<p class="sec-label rv">核心规则</p>
+<h2 class="rv">读完，立即续读</h2>
+<div class="card rv"><span class="kick">01 · 主入口</span><p style="font-size:16px">读完 <span class="mono">SKILL.md</span> 之后，<b style="color:var(--num)">立即</b>读取索引列出的全部文件——每个命中技能的整个目录（入口 + references/ + checklists/），不是只读入口。</p><div class="track" style="--w:100%"><div class="fill"></div></div><div class="scale"><span>入口</span><span>选技能</span><span>SKILL.md</span><span>支持文件</span><span>应用</span></div></div>
+<div class="card rv" style="transition-delay:.15s"><span class="kick">02 · 为什么</span><p>约束都藏在支持文件里：审批门、验收检查、迁移步骤、威胁审查。入口只是摘要——停在入口上等于没加载技能。</p></div>
 </main>
 <main style="padding-top:0">
-<h2 class="rv"><span class="no">02</span>12 个技能</h2>
-<p class="lead rv">每张卡片 = 一个技能目录。蓝色选择框和尺寸标签只是画布风格；真内容是「何时用」和「支持文件」。</p>
-<div class="grid">
-      <div class="card sel rv" style="transition-delay:0ms"><div class="handles"><i></i><i></i><i></i><i></i></div><div class="dim">28 × 16</div><b>ai-coding-engineer</b><p class="trig">何时用：写代码、改仓库、执行愿望</p><p class="files">支持文件：engineering-loop.md · wish-to-product-spec.md（一句话→同款产品的展开方法）</p></div>
-      <div class="card sel rv" style="transition-delay:90ms"><div class="handles"><i></i><i></i><i></i><i></i></div><div class="dim">32 × 24</div><b>agent-workflow-designer</b><p class="trig">何时用：设计 Agent 状态、工具契约、审批门</p><p class="files">支持文件：agent-safety-and-reliability.md</p></div>
-      <div class="card sel rv" style="transition-delay:180ms"><div class="handles"><i></i><i></i><i></i><i></i></div><div class="dim">36 × 32</div><b>api-and-data-contract-engineer</b><p class="trig">何时用：API / Schema / 数据形状变更与迁移</p><p class="files">支持文件：contract-review.md · migration-safety.md</p></div>
-      <div class="card sel rv" style="transition-delay:270ms"><div class="handles"><i></i><i></i><i></i><i></i></div><div class="dim">40 × 16</div><b>build-test-release-operator</b><p class="trig">何时用：构建、测试、打包、发布</p><p class="files">支持文件：command-discovery.md · release-gate.md</p></div>
-      <div class="card sel rv" style="transition-delay:360ms"><div class="handles"><i></i><i></i><i></i><i></i></div><div class="dim">44 × 24</div><b>knowledge-base-maintainer</b><p class="trig">何时用：知识库增量维护、来源复查</p><p class="files">支持文件：incremental-maintenance.md</p></div>
-      <div class="card sel rv" style="transition-delay:450ms"><div class="handles"><i></i><i></i><i></i><i></i></div><div class="dim">48 × 32</div><b>project-architecture-navigator</b><p class="trig">何时用：改前先摸清模块边界与权威文件</p><p class="files">支持文件：architecture-mapping.md · change-impact.md</p></div>
-      <div class="card sel rv" style="transition-delay:540ms"><div class="handles"><i></i><i></i><i></i><i></i></div><div class="dim">52 × 16</div><b>project-skill-maintainer</b><p class="trig">何时用：新建 / 校验 / 更新技能目录本身</p><p class="files">支持文件：skill-directory-standard.md · skill-validation.md</p></div>
-      <div class="card sel rv" style="transition-delay:630ms"><div class="handles"><i></i><i></i><i></i><i></i></div><div class="dim">56 × 24</div><b>prompt-library-curator</b><p class="trig">何时用：提示词资源库的策展与治理</p><p class="files">支持文件：library-governance.md</p></div>
-      <div class="card sel rv" style="transition-delay:720ms"><div class="handles"><i></i><i></i><i></i><i></i></div><div class="dim">60 × 32</div><b>prompt-quality-auditor</b><p class="trig">何时用：质量评审、去重裁定、发布前审计</p><p class="files">支持文件：evaluation-rubric.md</p></div>
-      <div class="card sel rv" style="transition-delay:810ms"><div class="handles"><i></i><i></i><i></i><i></i></div><div class="dim">64 × 16</div><b>prompt-researcher</b><p class="trig">何时用：从一手来源发现提示词 / 技能资源</p><p class="files">支持文件：research-evidence.md</p></div>
-      <div class="card sel rv" style="transition-delay:900ms"><div class="handles"><i></i><i></i><i></i><i></i></div><div class="dim">68 × 24</div><b>security-and-permissions-reviewer</b><p class="trig">何时用：权限、威胁、安全边界审查</p><p class="files">支持文件：threat-review.md · security-change.md</p></div>
-      <div class="card sel rv" style="transition-delay:990ms"><div class="handles"><i></i><i></i><i></i><i></i></div><div class="dim">72 × 32</div><b>ui-platform-conventions</b><p class="trig">何时用：界面变更的平台与无障碍约定</p><p class="files">支持文件：ui-inspection.md · ui-quality.md</p></div>
-</div>
+<p class="sec-label rv">规模</p>
+<div class="card rv" style="display:flex;gap:60px;flex-wrap:wrap"><div><span class="kick">01 · 技能</span><div class="big">12<small>个</small></div><p>独立技能目录，各带触发条件</p></div><div><span class="kick">02 · 文件</span><div class="big">31<small>个</small></div><p>入口 + 支持文件，无孤儿</p></div><div><span class="kick">03 · 规则</span><div class="big">1<small>条</small></div><p>读完立即续读，硬规则</p></div></div>
 </main>
 <main style="padding-top:0">
-<h2 class="rv"><span class="no">03</span>skill 链：读取的顺序</h2>
-<p class="lead rv">技能不是孤立文件，是一条链。任何一环停下，链条就断，技能就算没加载。</p>
-<div class="chain">
-      <div class="chain-node sel rv" style="transition-delay:0ms"><div class="handles"><i></i><i></i><i></i><i></i></div><div class="dim">128 × 40</div><b>主入口 SKILL.md</b><span>wish-coding-skills · 读完立即续读</span></div><div class="chain-arrow rv" style="transition-delay:110ms">→</div>
-      <div class="chain-node sel rv" style="transition-delay:220ms"><div class="handles"><i></i><i></i><i></i><i></i></div><div class="dim">112 × 32</div><b>按触发条件选技能</b><span>索引表 12 行 · 每行一个 trigger</span></div><div class="chain-arrow rv" style="transition-delay:330ms">→</div>
-      <div class="chain-node sel rv" style="transition-delay:440ms"><div class="handles"><i></i><i></i><i></i><i></i></div><div class="dim">120 × 36</div><b>技能 SKILL.md</b><span>入口文件 · Purpose / Workflow / Safety</span></div><div class="chain-arrow rv" style="transition-delay:550ms">→</div>
-      <div class="chain-node sel rv" style="transition-delay:660ms"><div class="handles"><i></i><i></i><i></i><i></i></div><div class="dim">136 × 36</div><b>立即读全部支持文件</b><span>references/ · checklists/ · 一个不落</span></div><div class="chain-arrow rv" style="transition-delay:770ms">→</div>
-      <div class="chain-node sel rv" style="transition-delay:880ms"><div class="handles"><i></i><i></i><i></i><i></i></div><div class="dim">104 × 32</div><b>应用技能</b><span>重叠时两个都读 · 按更严规则执行</span></div>
-</div>
-<h2 class="rv" style="margin-top:70px"><span class="no">04</span>愿望执行链（ai-coding-engineer 内部）</h2>
-<p class="lead rv">核心技能里还嵌着一条工作流链：一句话愿望进来，先算、再建、后报——同款比例用分数说话。</p>
-<div class="wishline"><span class="wchip rv" style="transition-delay:0ms">许愿</span><span class="warr rv" style="transition-delay:60ms">→</span><span class="wchip rv" style="transition-delay:120ms">算 gap</span><span class="warr rv" style="transition-delay:180ms">→</span><span class="wchip rv" style="transition-delay:240ms">查官方文档建表</span><span class="warr rv" style="transition-delay:300ms">→</span><span class="wchip rv" style="transition-delay:360ms">分层 Core/Parity/Extended</span><span class="warr rv" style="transition-delay:420ms">→</span><span class="wchip rv" style="transition-delay:480ms">写产品契约</span><span class="warr rv" style="transition-delay:540ms">→</span><span class="wchip rv" style="transition-delay:600ms">选验收检查</span><span class="warr rv" style="transition-delay:660ms">→</span><span class="wchip rv" style="transition-delay:720ms">Core 优先构建</span><span class="warr rv" style="transition-delay:780ms">→</span><span class="wchip rv" style="transition-delay:840ms">逐层重估</span><span class="warr rv" style="transition-delay:900ms">→</span><span class="wchip rv" style="transition-delay:960ms">按分数报同款</span></div>
+<p class="sec-label rv">读取链</p>
+<h2 class="rv">一环断链，技能未加载</h2>
+<div class="card rv"><span class="kick">链</span>
+<ul class="graph"><li><span class="dot" style="background:#e0532f"></span><span class="h">entry</span><b>主入口 SKILL.md</b><span class="chip">wish-coding-skills</span><span style="color:var(--muted)">必读规则置顶</span></li><li><span class="dot" style="background:#2196f3"></span><span class="h">select</span>按触发条件选技能<span style="color:var(--muted)">索引 12 行</span></li><li><span class="dot" style="background:#3d9a6c"></span><span class="h">read</span>技能 SKILL.md<span style="color:var(--muted)">Purpose / Workflow / Safety</span></li><li><span class="dot" style="background:#d9a05b"></span><span class="h">expand</span>立即读全部支持文件<span class="chip">references/ checklists/</span></li><li><span class="dot" style="background:#8e6cc6"></span><span class="h">apply</span>应用技能<span style="color:var(--muted)">重叠时按更严规则</span></li></ul></div>
+<div class="card rv selbox" style="transition-delay:.2s"><span class="fr"><i></i><i></i><i></i><i></i></span><span class="dimlab" style="left:34%">294 × 117</span><span class="kick">技能目录</span>
+<div class="tree"><div class="row"><span class="fold">▾</span> .agent/skills/</div><div class="row hl">  SKILL.md  <span style="color:var(--muted)">← 主入口，先读这个</span></div><div class="row"><span class="fold">▾</span> ai-coding-engineer/</div><div class="row">  SKILL.md</div><div class="row"><span class="fold">▾</span>  references/</div><div class="row hl">    wish-to-product-spec.md  <span style="color:var(--muted)">← 一句话→同款产品</span></div><div class="row">    engineering-loop.md</div><div class="row"><span class="fold">▸</span>  …其余 11 个技能目录</div></div></div>
 </main>
 <main style="padding-top:0">
-<h2 class="rv"><span class="no">05</span>怎么用</h2>
-<ol class="steps rv">
-<li>完整读完主入口 <b>.agent/skills/SKILL.md</b>。</li>
-<li>按索引表的触发条件选技能（可多选）。</li>
-<li>对每个命中技能：读完 SKILL.md，<b>立即</b>读完该目录全部支持文件。</li>
-<li>然后才应用；技能重叠时两个都读，按更严的安全规则执行。</li>
-</ol>
-<footer class="rv">wish-coding-skills · master entry + 12 skill directories · 读完整条链才算加载完成</footer>
+<p class="sec-label rv">愿望执行链</p>
+<h2 class="rv">一句话进来，分数出去</h2>
+<div class="card rv"><span class="kick">ai-coding-engineer 内部</span>
+<div class="pipe"><span class="pchip rv" style="transition-delay:0ms">许愿</span><span class="parr rv" style="transition-delay:45ms">→</span><span class="pchip rv" style="transition-delay:90ms">算 gap</span><span class="parr rv" style="transition-delay:135ms">→</span><span class="pchip rv" style="transition-delay:180ms">查官方文档建表</span><span class="parr rv" style="transition-delay:225ms">→</span><span class="pchip rv" style="transition-delay:270ms">分层</span><span class="parr rv" style="transition-delay:315ms">→</span><span class="pchip rv" style="transition-delay:360ms">写契约</span><span class="parr rv" style="transition-delay:405ms">→</span><span class="pchip rv" style="transition-delay:450ms">选验收检查</span><span class="parr rv" style="transition-delay:495ms">→</span><span class="pchip rv" style="transition-delay:540ms">Core 优先构建</span><span class="parr rv" style="transition-delay:585ms">→</span><span class="pchip rv" style="transition-delay:630ms">逐层重估</span><span class="parr rv" style="transition-delay:675ms">→</span><span class="pchip rv" style="transition-delay:720ms">按分数报同款</span></div><div class="track" style="--w:64%;margin-top:22px"><div class="fill"></div></div><div class="scale"><span>wish</span><span>spec</span><span>build</span><span>verify</span><span>parity</span></div><p style="margin-top:14px">同款比例 = 已验收功能数 ÷ in_scope。跑不出来的检查算 gap，不算 pass。</p></div>
+</main>
+<main style="padding-top:0">
+<p class="sec-label rv">两种读法</p>
+<div class="card rv"><h2 style="font-size:24px">完整读法</h2><p>逐目录读完全部文件。约束最全，适合第一次接触或安全敏感任务。</p><div class="swatches"><i style="background:#4a4a48"></i><i style="background:#b9b5ac"></i><i style="background:#d9a05b"></i><i style="background:#7fb7c9"></i><i style="background:#7fae8c"></i><i style="background:#c9a3c4"></i><i style="background:#8fb4d9"></i></div></div>
+<div class="card rv" style="transition-delay:.15s"><h2 style="font-size:24px">按需读法</h2><p>只读命中技能的目录。快，但必须确认支持文件里没有漏掉审批门。</p><div class="swatches"><i style="background:#55524b"></i><i style="background:#a8a49b"></i><i style="background:#e07856"></i><i style="background:#93c2d1"></i><i style="background:#93bda2"></i><i style="background:#d3b3cf"></i><i style="background:#a3c4e3"></i></div></div>
+<footer class="rv">wish-coding-skills · 主入口 + 12 技能目录 · 读完整条链才算加载完成</footer>
 </main>
 <script>
-const io = new IntersectionObserver((es) => {
-  es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-}, { threshold: 0.15 });
-document.querySelectorAll(".rv").forEach((el) => io.observe(el));
+const io = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: 0.12 });
+document.querySelectorAll(".rv, .selbox").forEach((el) => io.observe(el));
 </script>
 </body>
 </html>
