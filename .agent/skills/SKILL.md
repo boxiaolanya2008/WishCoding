@@ -13,6 +13,12 @@ description: Master entry point for all 12 skills in this directory. Read this f
 
 Why: support files carry the actual constraints — approval gates, acceptance checks, migration steps, threat reviews. An entry point summarizes; the rules live in the detail. A reader that stops at SKILL.md has not loaded the skill.
 
+## 许愿式编程核心承诺 / Wish Coding promises
+
+- **一句话 = 一个完整体**：默认永不就欠规格提问。gap 用文档化默认值填满（参照文档 > 平台惯例 > 最小可用行为），每个假设连同来源记录在案。唯一停下理由是安全/授权冲突。
+- **完整体门槛**：端到端能跑 + 每个 in-scope Core/Parity 功能有验收记录 + 可用文档 + 规格工件落盘 + 诚实的同款比例报告。缺一是原型，不是完整体。
+- **诚实边界**：本集合执行有边界的愿望管线，不声称 AGI，不许为迎合愿望措辞编造能力。
+- 完整方法：[ai-coding-engineer/references/wish-to-product-spec.md](ai-coding-engineer/references/wish-to-product-spec.md)。
 ## 技能索引 / Skill index
 
 | 技能 | 路径 | 何时打开（trigger） |

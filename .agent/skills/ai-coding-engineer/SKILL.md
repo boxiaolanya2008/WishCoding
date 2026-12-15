@@ -82,7 +82,7 @@ Additional gates:
 | Failure | Response |
 |---|---|
 | Test fails for unrelated reason | Report; do not "fix" by weakening the test |
-| Requirement contradicts architecture | Show conflict; choose least disruptive safe option or ask one question |
+| Requirement contradicts architecture | Show conflict; choose the least disruptive safe option and record the decision. Stop only if resolving it needs authorization or would weaken a safety boundary. Under-specification is never a stop reason: apply the autonomy rule in references/wish-to-product-spec.md |
 | Cannot run tests | State why and what remains unverified |
 | Change grows beyond scope | Split it; implement only the requested part |
 | Environment broken | Diagnose with actual output; do not assume |
@@ -92,6 +92,8 @@ Additional gates:
 No destructive operations, deployments, or external side effects without authorization.
 
 ## Completion criteria
+
+For a product wish (one sentence naming a reference product), completion additionally requires the complete-entity gate in [references/wish-to-product-spec.md](references/wish-to-product-spec.md): runs end to end, every in-scope Core/Parity capability verified, documentation, persisted spec, honest parity report. A working prototype does not close the wish.
 
 The task is complete when the requested behavior is implemented, a relevant check actually ran, the diff is clean, and the report states what remains unverified.
 
