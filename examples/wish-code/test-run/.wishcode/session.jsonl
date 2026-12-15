@@ -1,0 +1,12 @@
+{"ts":"2026-12-15T11:35:19.370Z","wish":"帮我把这个目录整理一下，写一个说明文件"}
+{"ts":"2026-12-15T11:35:19.371Z","turn":0,"stop_reason":"tool_use","text":""}
+{"ts":"2026-12-15T11:35:19.372Z","tool":"list_dir","input":"{\"path\":\".\"}"}
+{"ts":"2026-12-15T11:35:19.373Z","turn":1,"stop_reason":"tool_use","text":""}
+{"ts":"2026-12-15T11:35:19.374Z","tool":"write_file","input":"{\"path\":\"wish-code-demo.txt\",\"content\":\"wish-code mock 验证成功\\n愿望: [object Object]\\n\"}"}
+{"ts":"2026-12-15T11:35:19.375Z","turn":2,"stop_reason":"end_turn","text":"[mock] 已完成：列出了目录并写入 wish-code-demo.txt。真实模式请设置 ANTHROPIC_API_KEY。"}
+{"ts":"2026-12-15T11:35:36.494Z","wish":"测试拒绝路径"}
+{"ts":"2026-12-15T11:35:36.496Z","turn":0,"stop_reason":"tool_use","text":""}
+{"ts":"2026-12-15T11:35:36.497Z","tool":"list_dir","input":"{\"path\":\".\"}"}
+{"ts":"2026-12-15T11:35:36.498Z","turn":1,"stop_reason":"tool_use","text":""}
+{"ts":"2026-12-15T11:35:36.498Z","tool":"write_file","input":"{\"path\":\"wish-code-demo.txt\",\"content\":\"wish-code mock 验证成功\\n愿望: \\n\"}"}
+{"ts":"2026-12-15T11:35:36.501Z","turn":2,"stop_reason":"end_turn","text":"[mock] 已完成：列出了目录并写入 wish-code-demo.txt。真实模式请设置 ANTHROPIC_API_KEY。"}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>许愿式编程工具包</title>
+<style>
+  body{
+    font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
+    background:#fcfcfa;color:#222;
+    max-width:720px;margin:0 auto;padding:56px 24px 80px;
+    font-size:15.5px;line-height:1.85;
+  }
+  h1{font-size:24px;font-weight:600;margin:0 0 4px}
+  .meta{color:#777;font-size:13.5px;margin-bottom:36px}
+  h2{font-size:17px;font-weight:600;margin:44px 0 12px;padding-bottom:6px;border-bottom:1px solid #ddd}
+  p{margin:10px 0}
+  .flow{font-family:Consolas,"Courier New",monospace;font-size:14px;color:#444;background:#f2f1ec;padding:12px 16px;border-radius:4px;margin:14px 0;overflow-x:auto;white-space:nowrap}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+  th,td{text-align:left;padding:7px 10px;border-bottom:1px solid #e5e5e0;vertical-align:top}
+  th{color:#666;font-weight:600;border-bottom:1px solid #ccc}
+  code{font-family:Consolas,"Courier New",monospace;font-size:13px;background:#f2f1ec;padding:1px 5px;border-radius:3px}
+  ol,ul{padding-left:22px;margin:10px 0}
+  li{margin:5px 0}
+  .note{color:#777;font-size:13.5px}
+  footer{margin-top:56px;padding-top:16px;border-top:1px solid #ddd;color:#888;font-size:13px}
+  a{color:#3a5a8c}
+</style>
+</head>
+<body>
+
+<h1>许愿式编程工具包</h1>
+<div class="meta">Wish Coding Kit · v2.2.0 · 2026-12-15 · 纯 Markdown/JSON 内容集，无构建步骤，无依赖</div>
+
+<p>许愿式编程（Wish-Driven Programming）指：人用自然语言说出想要什么，AI 自己分解任务、写代码、验证，最后交付一个能跑的项目；人只做验收和纠偏。这个仓库是实现这套工作方式的一整套材料——提示词、Agent 技能、操作契约和治理规范。</p>
+<p>它不是一个应用，没有代码要运行。全部内容就是文件，读进去就能用。</p>
+
+<h2>工作方式</h2>
+<p>一条愿望从头到尾经过这些环节，缺一环都不算完成：</p>
+<div class="flow">许愿 → 分解成验收标准 → 执行 → 验证 → 交付 → 人来验收</div>
+<p>关键的一条：愿望只是输入，不是验收标准。动手之前必须把愿望翻译成可以检查的东西——某个命令的输出、某个测试通过、某个文件存在。速度可以快，验证不能省。</p>
+
+<h2>仓库里有什么</h2>
+<table>
+<tr><th>位置</th><th>内容</th></tr>
+<tr><td><code>AGENTS.md</code></td><td>操作契约，整个仓库的规矩都从这里出发</td></tr>
+<tr><td><code>prompts/</code></td><td>19 个任务提示词，编号 00–18，编号大致就是依赖顺序</td></tr>
+<tr><td><code>.agent/skills/</code></td><td>12 个技能目录，每个含入口文件和参考资料、检查表</td></tr>
+<tr><td><code>schemas/</code> <code>templates/</code></td><td>资源记录的 JSON Schema 和空白模板</td></tr>
+<tr><td><code>CLAUDE.md</code> 等</td><td>各工具的适配文件，都只指向 AGENTS.md，不重复内容</td></tr>
+</table>
+
+<h2>提示词</h2>
+<p>按用途分组：</p>
+<ul>
+<li><strong>编排与上下文</strong>：00 编排器（把愿望变成执行）、01 仓库引导、14 指令冲突、16 入职文档</li>
+<li><strong>研究一条线</strong>：02 找资源、03 验来源、04 去重、05 评质量、06 建库、07 增量更新</li>
+<li><strong>写代码</strong>：08 许愿式编程工作流——仓库侦察、最小变更、验证阶梯都在这一个文件里</li>
+<li><strong>写技能</strong>：09 撰写规范、12 发现该建哪些、13 怎么完整读一个技能目录</li>
+<li><strong>收尾</strong>：10 多模态、11 发布前审计、15 文档、17 漂移审计、18 发布就绪</li>
+</ul>
+
+<h2>技能</h2>
+<p>技能不是单个文件，是整个目录。用的时候要把目录里的文件读全，包括检查表和参考资料。</p>
+<table>
+<tr><td><code>ai-coding-engineer</code></td><td>把愿望变成仓库变更的主力技能</td></tr>
+<tr><td><code>build-test-release-operator</code></td><td>构建、测试、打包、发布；命令必须从仓库配置里核实，不许凭印象写</td></tr>
+<tr><td><code>security-and-permissions-reviewer</code></td><td>安全审查。愿望不能授权危险操作</td></tr>
+<tr><td><code>project-architecture-navigator</code></td><td>改东西之前先搞清楚模块边界和权威文件在哪</td></tr>
+<tr><td><code>api-and-data-contract-engineer</code></td><td>防止改着改着把接口和数据弄坏了</td></tr>
+<tr><td><code>agent-workflow-designer</code></td><td>设计 Agent 的状态、工具、审批门和失败恢复</td></tr>
+<tr><td><code>project-skill-maintainer</code></td><td>技能目录本身的编写和校验</td></tr>
+<tr><td><code>prompt-researcher</code> / <code>prompt-quality-auditor</code> / <code>prompt-library-curator</code> / <code>knowledge-base-maintainer</code></td><td>提示词资源库的发现、评审、策展、维护四件套</td></tr>
+<tr><td><code>ui-platform-conventions</code></td><td>界面类变更的平台和无障碍约定</td></tr>
+</table>
+
+<h2>几条硬规矩</h2>
+<ol>
+<li>改之前先读适用的指令文件和当前改动，别覆盖别人在做的东西。</li>
+<li>不许编造：测试结果、命令、日期、许可证，查不到就写"未知"。</li>
+<li>规矩只写一遍。AGENTS.md 是唯一权威，其他文件都是转发，避免几份拷贝各改各的。</li>
+<li>报告里只写实际跑过的检查。生成了代码不等于完成了。</li>
+</ol>
+
+<h2>怎么用到自己的仓库</h2>
+<p>三条路，按需选，不要全搬：</p>
+<ul>
+<li><strong>新仓库</strong>：拿 AGENTS.md 按项目实际技术栈改一份，技能最多建三个。</li>
+<li><strong>已有指令的仓库</strong>：先对比再合并，只补缺的，不覆盖原有的。</li>
+<li><strong>做提示词知识库</strong>：从 02 到 07 走研究、验证、去重、评估、建库、更新六步。</li>
+</ul>
+<p class="note">细节见 <code>INSTALL.md</code>（安装）、<code>COMPATIBILITY.md</code>（各工具兼容性）、<code>VALIDATION.md</code>（自检清单）。</p>
+
+<footer>
+Wish Coding Kit v2.2.0 · 入口：<a href="AGENTS.md">AGENTS.md</a> · 核心流程：<a href="prompts/08-wish-coding-workflow.md">prompts/08</a>
+</footer>
+
+</body>
+</html>
