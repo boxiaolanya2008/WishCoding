@@ -20,6 +20,7 @@ Rules:
 - If the gap is large, the one sentence under-specifies: either expand the boundary with documented defaults (stating each assumption) or declare that the wish alone cannot reach parity and ask exactly one clarifying question.
 - Parity fraction = (in-scope capabilities with a recorded passing acceptance check) / in_scope. Report it as a fraction with evidence, never as a feeling.
 - Never begin building before in_scope, pinned, and gap exist in writing.
+
 ## Step 1: Decompose the reference
 
 List what the reference product actually does, from its own documentation — not from memory. Every row needs a source.
@@ -30,6 +31,7 @@ List what the reference product actually does, from its own documentation — no
 Rules:
 
 - Verify the reference feature list against current official docs; record the retrieval date.
+- Reference sources, in order of authority: provider official documentation > release notes and changelogs > the official repository. Blogs, reviews, and third-party summaries are discovery leads only, never the boundary source.
 - Mark each capability in-scope, out-of-scope, or deferred. "Same as X" without a boundary list is not a spec.
 - An acceptance check must be runnable or inspectable: a command, a file, an observed behavior.
 
@@ -59,9 +61,20 @@ Before implementation, fix in writing:
 1. Core loop with a deterministic offline harness (mock planner or fake server) — proves the loop before any real backend.
 2. Each Parity capability, each verified against its acceptance check.
 3. Extended capabilities last, or explicitly deferred with a written gap list.
+4. Re-calculate the parity fraction after every tier; update the written gap list before starting the next one.
 
 Every step ends with executed verification, per the engineering loop in [engineering-loop.md](engineering-loop.md). Never report a tier as delivered on the strength of code alone.
 
+## Harness patterns (offline acceptance)
+
+Every in-scope capability needs an acceptance check that runs without the external dependency:
+
+- **Deterministic mock planner**: a scripted sequence that exercises the full loop (request → tool → result → finish) with no backend.
+- **Fake server**: a local endpoint replaying recorded or streamed responses; verifies parsing, retries, and streaming behavior.
+- **Fixtures**: captured reference outputs compared against produced output.
+- **Inspection checks**: for persistent state, verify the file or record exists with expected content after the action.
+
+Record each as `check → command → result`. A capability without a runnable check stays unverified no matter how good the code looks.
 ## Step 5: Report parity honestly
 
 ```

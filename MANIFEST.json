@@ -1,6 +1,6 @@
 {
   "name": "Wish Coding Kit (许愿式编程工具包)",
-  "version": "2.3.1",
+  "version": "2.3.2",
   "release_date": "2026-12-15",
   "language": "en",
   "purpose": "Model-agnostic prompt research, repository context bootstrapping, project-specific skill authoring, agent workflow governance, and Wish Coding (许愿式编程) workflows.",
