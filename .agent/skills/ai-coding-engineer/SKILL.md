@@ -34,6 +34,8 @@ Before starting, confirm:
 
 ## Workflow
 
+**Wish-expansion gate**: if the request names a reference product ("同款", "like X") or asks for a complete product build, run the Wish-to-Product Specification ([references/wish-to-product-spec.md](references/wish-to-product-spec.md)) first — calculate in_scope / pinned / gap and write the product contract before step 1 below.
+
 1. Read applicable instructions and inspect the codebase.
 2. Identify architecture, dependencies, build/test commands, and affected modules.
 3. Define acceptance criteria and plan changes.
