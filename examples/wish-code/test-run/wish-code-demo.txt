@@ -1,2 +1,0 @@
-wish-code mock 验证成功
-愿望: [object Object]

@@ -1,6 +1,6 @@
 {
   "name": "Wish Coding Kit (许愿式编程工具包)",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "release_date": "2026-12-15",
   "language": "en",
   "purpose": "Model-agnostic prompt research, repository context bootstrapping, project-specific skill authoring, agent workflow governance, and Wish Coding (许愿式编程) workflows.",
@@ -104,6 +104,7 @@
     ".agent/skills/ai-coding-engineer/SKILL.md",
     ".agent/skills/ai-coding-engineer/references/engineering-loop.md",
     ".agent/skills/ai-coding-engineer/references/wish-to-product-spec.md",
+    "index.html",
     ".agent/skills/api-and-data-contract-engineer/SKILL.md",
     ".agent/skills/api-and-data-contract-engineer/checklists/migration-safety.md",
     ".agent/skills/api-and-data-contract-engineer/references/contract-review.md",
@@ -166,7 +167,7 @@
     "templates/PROMPT-RECORD.md"
   ],
   "counts": {
-    "files": 66,
+    "files": 67,
     "prompts": 19,
     "skills": 12,
     "skill_supporting_files": 19,

@@ -23,6 +23,7 @@ If the wish is ambiguous, state the assumption and prefer the reversible interpr
 
 When the wish asks to build a complete tool or names a reference product ("make an X like Y"), expand it before implementing:
 
+0. Calculate first: write in_scope, pinned, and gap (see Step 0 of the specification reference) before decomposing or building. A wish whose gap is unresolved is not yet a specification.
 1. Decompose the reference into a capability table verified against its current official documentation, with a retrieval date.
 2. Classify capabilities as Core / Parity / Extended and agree the in-scope boundary — "same as X" without a boundary list is not a specification.
 3. Write the product contract: command surface, tool contracts, persisted state, safety gates, failure behavior, and an offline acceptance check for each in-scope capability.

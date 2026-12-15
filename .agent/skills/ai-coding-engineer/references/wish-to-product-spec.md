@@ -6,6 +6,20 @@ Turn a one-sentence wish that names a reference product ("make an X like Y") int
 
 Use when the wish asks to build a complete tool, app, or agent rather than change existing code — and especially when it names a reference product ("同款", "like Claude Code", "an alternative to X").
 
+## Step 0: Calculate before building
+
+Before any code exists, compute whether the one-sentence wish can reach parity:
+
+- `in_scope` = capabilities verified in the reference documentation and marked in scope.
+- `pinned` = capabilities the wish itself explicitly or unambiguously determines.
+- `gap` = in_scope − pinned.
+
+Rules:
+
+- Write down in_scope, pinned, and gap before starting. The calculation is cheap; rework is not.
+- If the gap is large, the one sentence under-specifies: either expand the boundary with documented defaults (stating each assumption) or declare that the wish alone cannot reach parity and ask exactly one clarifying question.
+- Parity fraction = (in-scope capabilities with a recorded passing acceptance check) / in_scope. Report it as a fraction with evidence, never as a feeling.
+- Never begin building before in_scope, pinned, and gap exist in writing.
 ## Step 1: Decompose the reference
 
 List what the reference product actually does, from its own documentation — not from memory. Every row needs a source.
