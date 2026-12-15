@@ -62,6 +62,7 @@ Before implementation, fix in writing:
 2. Each Parity capability, each verified against its acceptance check.
 3. Extended capabilities last, or explicitly deferred with a written gap list.
 4. Re-calculate the parity fraction after every tier; update the written gap list before starting the next one.
+5. Persist the spec, capability table, and gap list as an artifact in the target repository (for example `docs/wish-spec.md`) so the next session re-estimates from recorded state instead of re-deriving it.
 
 Every step ends with executed verification, per the engineering loop in [engineering-loop.md](engineering-loop.md). Never report a tier as delivered on the strength of code alone.
 
@@ -97,6 +98,7 @@ Pick the pattern that matches the capability, adapt paths to the target project,
 Reference product: <name> — <doc source, retrieval date>
 Core: <delivered / partial / missing, with evidence>
 Parity: <per-capability status>
+Re-estimation log: <tier → parity fraction → date, one line per tier>
 Extended: <delivered / deferred>
 Verified gaps: <what still differs, with the acceptance check that proves it>
 ```

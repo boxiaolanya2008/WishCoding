@@ -28,6 +28,7 @@ When the wish asks to build a complete tool or names a reference product ("make 
 2. Classify capabilities as Core / Parity / Extended and agree the in-scope boundary — "same as X" without a boundary list is not a specification.
 3. Write the product contract: command surface, tool contracts, persisted state, safety gates, failure behavior, and an offline acceptance check for each in-scope capability.
 4. Sequence the build Core-first, verifying each tier against its acceptance checks before claiming it.
+5. Persist the specification and gap list in the target repository so later sessions re-estimate from recorded state rather than re-deriving it.
 
 A Core-only build is reported as partial parity, never as completion. Full method: `.agent/skills/ai-coding-engineer/references/wish-to-product-spec.md`.
 ## Mandatory discovery
