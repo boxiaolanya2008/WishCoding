@@ -1,12 +1,14 @@
-# Universal AI Prompt Engineering and Agent Workflow Kit
+# 许愿式编程工具包 — Wish Coding Kit
 
-A model-agnostic, repository-oriented toolkit for prompt research, prompt library governance, AI-assisted software engineering, and project-specific agent skills. It is designed to be adapted to a real repository rather than populated with fictional project details.
+*(formerly: Universal AI Prompt Engineering and Agent Workflow Kit)*
+
+A model-agnostic, repository-oriented toolkit built around **Wish Coding (许愿式编程, Wish-Driven Programming)**: a human states an intent — the wish — in natural language, and an agent decomposes it into tasks, implements them, verifies the result, and delivers a working project; the human reviews, accepts, and corrects course. This kit governs how those wishes are researched, grounded in repository context, executed through prompts and skills, and accepted with evidence. It is designed to be adapted to a real repository rather than populated with fictional project details.
 
 ## What this kit is
 
+- A **wish-coding (许愿式编程) workflow — the core paradigm**: prompts and skills that turn natural-language intent into verified, working software (see `prompts/08-wish-coding-workflow.md` and the `ai-coding-engineer` skill).
 - A **content kit**, not an application. Everything here is Markdown, JSON, and directory structure. There is no build step, runtime, or dependency tree.
 - A **starting point for repository context**: a canonical contract (`AGENTS.md`), thin vendor adapters, a set of reusable skills, and a library of task prompts.
-- A **wish-coding (许愿式编程) workflow**: prompts and skills that turn natural-language intent into verified, working software (see `prompts/08-wish-coding-workflow.md` and the `ai-coding-engineer` skill).
 - A **quality standard**: every artifact in this kit is written to be inspected, verified, and adapted — never copied wholesale into a project and left unexamined.
 - A **governance model**: stable identifiers, explicit unknown values, separated provenance fields, and a strict "no synthetic demonstration data" rule.
 

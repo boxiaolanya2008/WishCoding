@@ -5,6 +5,8 @@ description: Create, inspect, update, and validate complete project-specific age
 
 # Project Skill Maintainer
 
+> **Paradigm — Wish Coding (许愿式编程)**: Skills are the local grammar of wish fulfillment; this skill keeps skill directories complete, current, and verifiable.
+
 ## Purpose
 
 Maintain a complete and trustworthy `.agent/skills/` system that captures recurring project knowledge for developers and LLM agents.

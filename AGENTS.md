@@ -12,6 +12,8 @@ This file is the canonical, tool-agnostic operating contract for AI-assisted wor
 
 The contract applies to research, writing, prompt and skill authoring, software engineering, documentation, packaging, and agent orchestration alike. It does not replace platform policy or tool permission systems.
 
+This repository operates under the **Wish Coding (许愿式编程) paradigm**: intent is captured as a wish, decomposed into verifiable tasks, executed, verified, and delivered for human acceptance. The paradigm never weakens evidence, safety, or approval boundaries; see `prompts/08-wish-coding-workflow.md` for the canonical workflow.
+
 ## 1. Authority and scope
 
 This file defines the repository-wide baseline for AI-assisted work. Read all applicable instructions before acting: ancestor instructions, repository root instructions, nested instructions covering the target path, tool-specific rules, and task-specific constraints. More specific instructions may refine this contract but may not override the user's current request, security boundaries, or platform policy.

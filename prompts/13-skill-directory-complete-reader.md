@@ -1,5 +1,7 @@
 # Complete Skill Directory Reader
 
+> **Paradigm — Wish Coding (许愿式编程)**: Complete-directory reading ensures agents apply a skill's full operational definition when fulfilling wishes, not just its summary.
+
 When a task may benefit from an agent skill, search the repository's supported skill roots and inspect the skill directories that match the task. Do not assume a skill consists of one Markdown file.
 
 ## Protocol

@@ -5,6 +5,8 @@ description: Design tool-using agents, multi-agent workflows, state transitions,
 
 # Agent Workflow Designer
 
+> **Paradigm — Wish Coding (许愿式编程)**: Wish Coding is an agent paradigm; this skill designs the states, tools, gates, and recovery that make the wish-to-delivery loop observable and safe.
+
 ## Purpose
 
 Design agent systems that are observable, bounded, and recoverable: who does what, which tools each step may use, what state moves between steps, and how failure is detected and handled.

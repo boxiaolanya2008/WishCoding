@@ -1,5 +1,7 @@
 # Prompt Knowledge Base Builder
 
+> **Paradigm — Wish Coding (许愿式编程)**: The library built here is the durable memory of the Wish Coding system: verified records that future wish execution can consult.
+
 ## Goal
 
 Build a maintainable, searchable, evidence-backed prompt and agent resource library from verified source records.

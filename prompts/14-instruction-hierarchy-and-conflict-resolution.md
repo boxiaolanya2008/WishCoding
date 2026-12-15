@@ -1,5 +1,7 @@
 # Instruction Discovery and Conflict Resolution
 
+> **Paradigm — Wish Coding (许愿式编程)**: A clear instruction hierarchy keeps wish execution predictable when multiple rules apply to the same change.
+
 Discover instructions from the workspace root down to the target file's directory, plus tool-specific and user-provided constraints. Read each applicable file fully. Record source, scope, and precedence.
 
 ## Discovery order

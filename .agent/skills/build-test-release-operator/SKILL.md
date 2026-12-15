@@ -5,6 +5,8 @@ description: Use verified repository-specific build, test, quality, packaging, a
 
 # Build, Test, and Release Operator
 
+> **Paradigm — Wish Coding (许愿式编程)**: A wish is delivered only when it is built, tested, and packaged with verified repository commands; this skill operates that pipeline.
+
 ## Purpose
 
 Guide reliable validation and release preparation using commands and workflows verified from this repository.

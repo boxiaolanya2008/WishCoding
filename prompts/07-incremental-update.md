@@ -1,5 +1,7 @@
 # Incremental Prompt Library and Documentation Update
 
+> **Paradigm — Wish Coding (许愿式编程)**: Incremental updates keep the wish-fulfillment resource base current without breaking the stable identifiers other workflows depend on.
+
 ## Objective
 
 Update an existing prompt/skill knowledge base without destabilizing identifiers, provenance, or contributor workflows.

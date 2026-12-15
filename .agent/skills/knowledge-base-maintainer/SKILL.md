@@ -5,6 +5,8 @@ description: Maintain an existing prompt knowledge base through evidence-backed 
 
 # Knowledge Base Maintainer
 
+> **Paradigm — Wish Coding (许愿式编程)**: The wish-fulfillment resource library decays over time; this skill keeps it accurate so future wishes draw on current, verified sources.
+
 ## Purpose
 
 Keep a living prompt and agent resource library accurate over time: re-check sources, accept only evidence-supported changes, preserve identifiers, and record every update.

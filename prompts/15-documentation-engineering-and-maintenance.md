@@ -1,5 +1,7 @@
 # Documentation Engineering and Maintenance
 
+> **Paradigm — Wish Coding (许愿式编程)**: Documentation is how a project states its deliverable wishes: what it does, how to run it, and what requires approval.
+
 Treat documentation as part of the product's maintainable interface. First inspect existing docs, source code, generated documentation settings, terminology, and release conventions.
 
 ## Working principles

@@ -1,5 +1,7 @@
 # Project Skill Discovery and Generation — Execution Prompt
 
+> **Paradigm — Wish Coding (许愿式编程)**: Project skills are the local grammar of wish fulfillment; discovery decides which recurring workflows deserve to become skills.
+
 Inspect the current repository and determine which project-specific agent skills are genuinely needed. Do not use generic skill count targets.
 
 Perform a full repository reconnaissance, read all applicable instructions, and inspect architecture, build/test/release workflows, interfaces, security controls, and existing skills. Enumerate each existing skill directory and read every file in it before deciding whether to reuse, extend, or replace anything.

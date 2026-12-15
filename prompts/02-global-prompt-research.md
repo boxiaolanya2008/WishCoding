@@ -1,5 +1,7 @@
 # Global Prompt and Agent Resource Research
 
+> **Paradigm — Wish Coding (许愿式编程)**: Wish Coding quality depends on its resource layer: every verified prompt, skill, and workflow improves how wishes are decomposed, executed, and verified.
+
 ## Mission
 
 Find current, useful, reusable prompt resources, agent instructions, skill systems, model guidance, and workflow patterns from global sources. Optimize for evidence quality and practical utility rather than raw item count.

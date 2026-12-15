@@ -1,5 +1,7 @@
 # Project-Specific Agent Skill Authoring
 
+> **Paradigm — Wish Coding (许愿式编程)**: Skills encode how a repository turns wishes into verified changes; well-authored skills make wish fulfillment reliable and repeatable.
+
 ## Objective
 
 Create durable, repository-grounded skills that help future developers and LLM agents understand and safely operate a project.

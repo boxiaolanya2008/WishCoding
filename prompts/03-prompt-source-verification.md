@@ -1,5 +1,7 @@
 # Prompt, Skill, and Repository Source Verification
 
+> **Paradigm — Wish Coding (许愿式编程)**: Unverified resources corrupt wish fulfillment; source verification keeps the wish-to-delivery pipeline grounded in checked evidence.
+
 ## Purpose
 
 Verify the provenance, content, maintenance state, compatibility, licensing, and safety of every candidate before it enters a trusted knowledge base.

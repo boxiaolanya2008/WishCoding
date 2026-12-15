@@ -1,5 +1,7 @@
 # Repository Context Bootstrap and Project Skill Generation
 
+> **Paradigm — Wish Coding (许愿式编程)**: A bootstrapped repository becomes wish-ready: agents can turn natural-language intent into safe changes because instructions, skills, and verified commands are discoverable.
+
 ## Objective
 
 Establish a non-destructive, maintainable instruction and skill system that helps multiple LLM coding agents and human contributors understand the actual repository.

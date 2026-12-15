@@ -5,6 +5,8 @@ description: Navigate this repository's real architecture, module boundaries, de
 
 # Project Architecture Navigator
 
+> **Paradigm — Wish Coding (许愿式编程)**: Before a wish can be fulfilled, an agent must know the real module boundaries and source-of-truth files; this skill maps them.
+
 ## Purpose
 
 Help contributors and LLM agents understand the actual architecture before proposing or making changes.

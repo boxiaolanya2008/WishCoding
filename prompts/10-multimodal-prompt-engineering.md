@@ -1,5 +1,7 @@
 # Multimodal Prompt Engineering
 
+> **Paradigm — Wish Coding (许愿式编程)**: Multimodal wishes — image, video, and audio — need the same specification discipline as code wishes: explicit intent, invariants, and evaluable output.
+
 ## Objective
 
 Design and evaluate prompts for image, video, audio, speech, and multimodal systems while separating user intent, model instructions, reference assets, and API/runtime parameters.

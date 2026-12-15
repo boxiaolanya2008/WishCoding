@@ -1,5 +1,7 @@
 # Release Readiness and Reproducibility
 
+> **Paradigm — Wish Coding (许愿式编程)**: Release readiness is the acceptance layer of Wish Coding: a delivery is complete only when it is reproducible, evidenced, and authorized.
+
 Determine release requirements from repository configuration and maintainer documentation. Verify versioning, changelog, dependency lock, build/test/lint commands, packaging, signing, provenance, licenses, security checks, and rollback expectations where applicable.
 
 Run only authorized actions. Distinguish local validation from publication or deployment. Capture exact commands and outcomes, but do not expose secrets or private environment data. Check that generated artifacts are reproducible where the project supports it and that package contents exclude caches, credentials, local configuration, and unrelated files.

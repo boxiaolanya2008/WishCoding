@@ -5,6 +5,8 @@ description: Execute repository-aware software engineering and Wish Coding (许�
 
 # Ai Coding Engineer
 
+> **Paradigm — Wish Coding (许愿式编程)**: Executes wishes as repository changes: intent in, minimal verified diff out, human acceptance at the end.
+
 ## Purpose
 
 Deliver working, verified software changes inside a real repository: features, fixes, refactors, tests, and reviews that respect the project's architecture and conventions.

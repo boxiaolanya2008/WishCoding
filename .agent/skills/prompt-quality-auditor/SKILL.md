@@ -5,6 +5,8 @@ description: Score prompt resources, identify duplicates, weak claims, outdated 
 
 # Prompt Quality Auditor
 
+> **Paradigm — Wish Coding (许愿式编程)**: Only resources that pass evidence-based quality review should be trusted when fulfilling wishes.
+
 ## Purpose
 
 Judge prompt and skill resources on stated criteria, with evidence, so a collection contains what is useful and safe rather than what is merely popular.

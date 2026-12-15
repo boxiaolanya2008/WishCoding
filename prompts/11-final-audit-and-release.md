@@ -1,5 +1,7 @@
 # Final Audit, Packaging, and Release Gate
 
+> **Paradigm — Wish Coding (许愿式编程)**: The release gate protects wish-fulfillment consumers: everything shipped must be complete, honest, and safe to rely on.
+
 ## Purpose
 
 Perform the last check before a toolkit, knowledge base, or skill set is published, shared, or handed to another team. The gate answers one question: is this artifact complete, honest, and safe to release?

@@ -1,5 +1,7 @@
 # Project Onboarding Documentation for Humans and LLMs
 
+> **Paradigm — Wish Coding (许愿式编程)**: Onboarding lets humans and agents begin fulfilling wishes in a repository safely from day one.
+
 Create onboarding material from repository evidence, not assumptions. Explain what the project does, supported platforms, prerequisites, architecture, module boundaries, authoritative configuration, build/test workflows, contribution rules, and where to find domain knowledge.
 
 ## Goals

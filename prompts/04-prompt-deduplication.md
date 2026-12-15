@@ -1,5 +1,7 @@
 # Prompt Resource Deduplication and Lineage Analysis
 
+> **Paradigm — Wish Coding (许愿式编程)**: Deduplication preserves one canonical record per resource, so wish decomposition always draws from an authoritative source instead of drifting copies.
+
 ## Objective
 
 Identify exact duplicates, near-duplicates, forks, translations, adaptations, and version updates without destroying provenance.

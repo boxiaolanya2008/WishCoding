@@ -5,6 +5,8 @@ description: Organize verified prompt resources into a versioned Markdown/CSV/JS
 
 # Prompt Library Curator
 
+> **Paradigm — Wish Coding (许愿式编程)**: A governed library turns scattered prompt resources into a reliable input layer for wish execution.
+
 ## Purpose
 
 Turn a set of verified candidate records into a coherent, navigable, machine-readable library that stays consistent as it grows.

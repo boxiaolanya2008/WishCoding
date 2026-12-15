@@ -5,6 +5,8 @@ description: Review repository security boundaries, secrets, permissions, trust 
 
 # Security and Permissions Reviewer
 
+> **Paradigm — Wish Coding (许愿式编程)**: A wish never authorizes unsafe action; this skill reviews permissions, threats, and boundaries before delivery.
+
 ## Purpose
 
 Identify and preserve security controls during engineering, documentation, and agent automation tasks.

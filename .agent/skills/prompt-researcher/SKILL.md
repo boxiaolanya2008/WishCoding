@@ -5,6 +5,8 @@ description: Discover prompt resources from primary sources and produce evidence
 
 # Prompt Researcher
 
+> **Paradigm — Wish Coding (许愿式编程)**: Wish Coding improves as better resources are discovered; this skill finds them at primary sources with recorded evidence.
+
 ## Purpose
 
 Produce candidates that are worth verifying: real resources, from real sources, with enough metadata to decide whether they belong in a trusted collection.

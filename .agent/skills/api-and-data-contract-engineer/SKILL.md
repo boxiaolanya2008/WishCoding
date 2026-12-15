@@ -5,6 +5,8 @@ description: Understand and preserve repository API, protocol, schema, persisten
 
 # API and Data Contract Engineer
 
+> **Paradigm — Wish Coding (许愿式编程)**: Wish-driven changes must not silently break contracts; this skill preserves APIs, schemas, and data shapes while wishes are fulfilled.
+
 ## Purpose
 
 Safely design or modify public interfaces, internal contracts, schemas, persistence models, and external integrations.

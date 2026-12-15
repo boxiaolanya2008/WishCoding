@@ -5,6 +5,8 @@ description: Maintain the repository's actual UI architecture, design system, ac
 
 # UI and Platform Conventions
 
+> **Paradigm — Wish Coding (许愿式编程)**: User-facing wishes must satisfy platform and accessibility conventions; this skill inspects them before acceptance.
+
 ## Purpose
 
 Ensure interface changes follow the project's real component system and platform conventions rather than generic visual assumptions.

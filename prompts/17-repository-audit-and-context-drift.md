@@ -1,5 +1,7 @@
 # Repository Instruction and Skill Drift Audit
 
+> **Paradigm — Wish Coding (许愿式编程)**: Drift audits keep instructions truthful, so wishes are executed against the repository as it is, not as documents remember it.
+
 Audit whether project instructions and skills still match the implementation. Read all applicable instruction files and enumerate/read all files in each skill directory. Compare claims against current source, build files, CI, tests, APIs, and release configuration.
 
 ## Drift categories

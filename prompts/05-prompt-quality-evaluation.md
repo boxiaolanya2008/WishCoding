@@ -1,5 +1,7 @@
 # Prompt and Skill Quality Evaluation
 
+> **Paradigm — Wish Coding (许愿式编程)**: Quality evaluation decides which resources are safe to rely on when fulfilling wishes; weak or unsafe artifacts weaken every downstream wish.
+
 ## Purpose
 
 Evaluate whether a prompt or skill is clear, actionable, reusable, technically sound, safe, maintainable, and verifiable.
