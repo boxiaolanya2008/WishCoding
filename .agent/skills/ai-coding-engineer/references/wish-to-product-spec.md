@@ -17,7 +17,7 @@ Before any code exists, compute whether the one-sentence wish can reach parity:
 Rules:
 
 - Write down in_scope, pinned, and gap before starting. The calculation is cheap; rework is not.
-- If the gap is large, the one sentence under-specifies: either expand the boundary with documented defaults (stating each assumption) or declare that the wish alone cannot reach parity and ask exactly one clarifying question.
+- **Autonomy rule (one sentence = one complete entity)**: never stop to ask clarifying questions by default. When the gap is large, fill every gap with a documented default — the reference product's own documentation first, then platform conventions, then the minimal behavior that makes the wish usable. Record every assumption in the spec artifact with its source. The only reason to stop is a safety or authorization conflict, never a missing detail.
 - Parity fraction = (in-scope capabilities with a recorded passing acceptance check) / in_scope. Report it as a fraction with evidence, never as a feeling.
 - Never begin building before in_scope, pinned, and gap exist in writing.
 
@@ -92,6 +92,21 @@ Record each as `check → command → result`. A capability without a runnable c
 | Destructive-command safety | Offer a command matching the deny patterns; assert refusal without execution even when approval is granted |
 
 Pick the pattern that matches the capability, adapt paths to the target project, and record the executed result. An unrunnable check is a gap, not a pass.
+## The complete entity (完整体)
+
+A one-sentence wish is fulfilled as a **complete entity**, not a skeleton. Delivery is complete only when all of these hold:
+
+1. **Runs end to end**: the artifact executes as a user would use it — installed, launched, and driven through its main flow.
+2. **Every in-scope Core and Parity capability is implemented**, each with a recorded passing acceptance check from the harness library.
+3. **Usable documentation exists**: how to run it, what it does, what it deliberately does not do.
+4. **The spec artifact persists** in the repository: capability table, assumptions with sources, gap log, parity fraction.
+5. **The parity report is honest**: the delivered fraction is stated with evidence; anything missing is listed as a named gap, never smoothed over.
+
+A build that satisfies 1–2 but not 3–5 is "working prototype", not a complete entity. Label it as such and finish the rest — the wish was for the entity, not the prototype.
+
+## Limits: no AGI claims
+
+This skill executes bounded wish pipelines: a wish, a documented boundary, a build, verified delivery. It does not and must not claim general intelligence, AGI, or open-ended autonomy. If a wish asks for AGI itself, the honest response is: state what a bounded system can deliver today toward that wish (a complete entity in the named domain), list what remains research, and build the bounded part. Never fabricate capabilities to satisfy the wording of a wish.
 ## Step 5: Report parity honestly
 
 ```
