@@ -3,29 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>许愿式编程技能包 · 框选渲染</title>
+<title>许愿式编程技能包 · 虚拟光标自动框选</title>
 <style>
 :root{--cream:#f7f6f1;--ink:#1a1a18;--muted:#5f5f59;--guide:#cf3f2c;--sel:#2f4fb8;--num:#cf3f2c;--card:#fbfaf7;--line:rgba(26,26,24,.14)}
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{height:100%}
-body{background:var(--cream);color:var(--ink);font-family:"Newsreader Variable","Songti SC","Noto Serif CJK SC","Source Han Serif SC","Noto Serif SC",Georgia,serif;line-height:1.9;overflow-x:hidden;cursor:crosshair;user-select:none;-webkit-user-select:none}
+body{background:var(--cream);color:var(--ink);font-family:"Newsreader Variable","Songti SC","Noto Serif CJK SC","Source Han Serif SC","Noto Serif SC",Georgia,serif;line-height:1.9;overflow-x:hidden}
 .mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
 /* 画布装饰 */
 .deco{position:fixed;inset:0;pointer-events:none;z-index:0}
-.vline{position:absolute;top:0;bottom:0;width:1px;background:var(--guide);opacity:.45}
-.vline.v1{left:29%}
+.vline{position:absolute;top:0;bottom:0;width:1px;background:var(--guide);opacity:.45;left:29%}
 .hatch{position:absolute;top:0;bottom:0;width:52px;left:calc(29% - 52px);background:repeating-linear-gradient(135deg,rgba(26,26,24,.10) 0 1px,transparent 1px 7px)}
 .hline{position:absolute;left:0;right:0;top:112px;height:1px;background:var(--guide);opacity:.45}
 .tools{position:fixed;top:16px;right:24px;display:flex;gap:16px;z-index:6;opacity:.65}
 .tools svg{width:16px;height:16px;fill:none;stroke:var(--ink);stroke-width:1.3}
-/* 协作光标 */
-.cur{position:fixed;z-index:5;pointer-events:none;animation:drift 10s ease-in-out infinite alternate}
-.cur .tag{position:absolute;left:11px;top:13px;color:#fff;font-size:10.5px;font-family:"JetBrains Mono",ui-monospace,monospace;padding:1px 7px;border-radius:4px 9px 9px 9px;white-space:nowrap}
-.q0{left:66%;top:56%}.q1{left:38%;top:30%;animation-delay:-3s}.q2{left:80%;top:78%;animation-delay:-6s}
-@keyframes drift{0%{transform:translate(0,0)}30%{transform:translate(40px,-26px)}55%{transform:translate(-16px,32px)}80%{transform:translate(28px,10px)}100%{transform:translate(-24px,-18px)}}
-/* 框选矩形 */
-#marquee{position:fixed;display:none;border:1.3px solid var(--sel);background:rgba(47,79,184,.07);z-index:60;pointer-events:none;border-radius:1px}
-/* 槽位（未框选 = 幽灵态） */
+/* 虚拟光标 */
+.vcur{position:fixed;left:0;top:0;z-index:65;pointer-events:none;will-change:transform}
+.vcur svg{display:block}
+.vcur .tag{position:absolute;left:11px;top:13px;color:#fff;font:10.5px "JetBrains Mono",ui-monospace,monospace;padding:1px 7px;border-radius:4px 9px 9px 9px;white-space:nowrap}
+.vcur.idle{animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:translate(var(--x),var(--y))}30%{transform:translate(calc(var(--x) + 40px),calc(var(--y) - 26px))}55%{transform:translate(calc(var(--x) - 16px),calc(var(--y) + 32px))}80%{transform:translate(calc(var(--x) + 28px),calc(var(--y) + 10px))}100%{transform:translate(calc(var(--x) - 24px),calc(var(--y) - 18px))}}
+/* 框选矩形（每光标一个） */
+.vmq{position:fixed;display:none;border:1.3px solid var(--sel);background:rgba(47,79,184,.07);z-index:60;pointer-events:none;border-radius:1px}
+/* 槽位 */
 main{position:relative;z-index:2;margin-left:29%;padding:0 6vw 0 44px;max-width:1020px}
 .slot{position:relative;border:1.5px dashed rgba(26,26,24,.30);border-radius:16px;padding:30px 34px;margin:30px 0;transition:border-color .15s,background .15s}
 .slot .ghosttag{position:absolute;top:-11px;left:20px;background:var(--cream);padding:0 9px;font:11px/1.6 "JetBrains Mono",ui-monospace,monospace;color:var(--muted);letter-spacing:.5px}
@@ -42,7 +41,7 @@ h1{font-size:42px;font-weight:600;letter-spacing:1px;line-height:1.35}
 h2{font-size:28px;font-weight:600;letter-spacing:1px;margin:6px 0 8px}
 .sub{color:var(--muted);font-size:15px;max-width:600px;margin-top:10px}
 .kick{display:inline-block;background:#efece4;color:var(--muted);font:12.5px "JetBrains Mono",ui-monospace,monospace;padding:2px 10px;border-radius:6px;margin-bottom:14px}
-.card p{font-size:15px;color:#55504a}
+.card p,.slot p{font-size:15px;color:#55504a}
 .big{font-size:54px;font-weight:600;color:var(--num);line-height:1.1}
 .big small{font-size:19px;color:var(--ink);font-weight:400;margin-left:4px}
 .stats{display:flex;gap:56px;flex-wrap:wrap}
@@ -65,21 +64,20 @@ h2{font-size:28px;font-weight:600;letter-spacing:1px;margin:6px 0 8px}
 .scale{display:flex;margin-top:8px;font:11.5px "JetBrains Mono",ui-monospace,monospace;color:var(--muted);justify-content:space-between}
 .swatches{display:flex;gap:8px;margin:10px 0 2px}
 .swatches i{width:16px;height:16px;border-radius:50%;display:block}
-footer.slot{border-style:dashed}
 /* 提示与计数 */
 #hint{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%);z-index:70;background:var(--ink);color:var(--cream);font-size:14px;padding:10px 22px;border-radius:999px;pointer-events:none;transition:opacity .6s;box-shadow:0 4px 20px rgba(26,26,24,.25)}
 #hint.gone{opacity:0}
-#count{position:fixed;right:22px;bottom:20px;z-index:70;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 16px;font:12px "JetBrains Mono",ui-monospace,monospace;color:var(--muted);box-shadow:0 2px 10px rgba(26,26,24,.06)}
+#count{position:fixed;right:22px;bottom:20px;z-index:70;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 16px;font:12px "JetBrains Mono",ui-monospace,monospace;color:var(--muted);box-shadow:0 2px 10px rgba(26,26,24,.06);transition:opacity .6s}
 #count b{color:var(--sel)}
-@media (max-width:820px){main{margin-left:0;padding:0 20px}.vline.v1,.hatch{display:none}}
+@media (max-width:820px){main{margin-left:0;padding:0 20px}.vline,.hatch{display:none}}
 </style>
 </head>
 <body>
-<div class="deco"><div class="hatch"></div><div class="vline v1"></div><div class="hline"></div></div>
+<div class="deco"><div class="hatch"></div><div class="vline"></div><div class="hline"></div></div>
 <div class="tools"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18"/></svg><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></svg><svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3 19.5c.5.1.7-.2.7-.5v-2c-2.8.6-3.4-1.1-3.4-1.1-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.7-1.4-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 .1-2.7.9-.3 1.5-1 1.5-1s1.8 1.4 4.2 1.4 4.2-1.4 4.2-1.4.6.7.1 2.7c.9.7.1 1.6.1 2.7 0 3.9-2.4 4.8-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></div>
-<div class="cur q0"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M0 0L13 6.5L6.5 8L4 15Z" fill="#cf3f2c" stroke="#fff" stroke-width="1"/></svg><span class="tag" style="background:#cf3f2c">愿</span></div>
-<div class="cur q1"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M0 0L13 6.5L6.5 8L4 15Z" fill="#d9a532" stroke="#fff" stroke-width="1"/></svg><span class="tag" style="background:#d9a532">链</span></div>
-<div class="cur q2"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M0 0L13 6.5L6.5 8L4 15Z" fill="#2f5a2e" stroke="#fff" stroke-width="1"/></svg><span class="tag" style="background:#2f5a2e">ELi</span></div>
+<div class="vcur idle" id="vcur0" style="--x:62vw;--y:52vh;animation-delay:0s"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M0 0L13 6.5L6.5 8L4 15Z" fill="#cf3f2c" stroke="#fff" stroke-width="1"/></svg><span class="tag" style="background:#cf3f2c">愿</span></div><div class="vmq" id="vmq0"></div>
+<div class="vcur idle" id="vcur1" style="--x:40vw;--y:30vh;animation-delay:-3s"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M0 0L13 6.5L6.5 8L4 15Z" fill="#d9a532" stroke="#fff" stroke-width="1"/></svg><span class="tag" style="background:#d9a532">链</span></div><div class="vmq" id="vmq1"></div>
+<div class="vcur idle" id="vcur2" style="--x:78vw;--y:74vh;animation-delay:-6s"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M0 0L13 6.5L6.5 8L4 15Z" fill="#2f5a2e" stroke="#fff" stroke-width="1"/></svg><span class="tag" style="background:#2f5a2e">ELi</span></div><div class="vmq" id="vmq2"></div>
 <main>
 <div class="slot"><span class="ghosttag">hero · 标题</span><div class="body"><p class="sec-label">技能集合 · .agent/skills/</p><h1>许愿式编程技能包</h1><p class="sub">12 个技能目录 + 1 个主入口。主入口规定读取顺序，每个技能把「何时用、怎么干、哪里不能碰」写成完整目录。代理读完整个目录才允许动手。</p></div></div>
 <div class="slot"><span class="ghosttag">rule · 核心规则</span><div class="body"><span class="kick">01 · 主入口</span><p style="font-size:16px">读完 <span class="mono">SKILL.md</span> 之后，<b style="color:var(--num)">立即</b>读取索引列出的全部文件——每个命中技能的整个目录（入口 + references/ + checklists/），不是只读入口。</p><div class="track" style="--w:100%"><div class="fill"></div></div><div class="scale"><span>入口</span><span>选技能</span><span>SKILL.md</span><span>支持文件</span><span>应用</span></div></div></div>
@@ -92,53 +90,83 @@ footer.slot{border-style:dashed}
 <div class="slot"><span class="ghosttag">reading · 按需读法</span><div class="body"><h2 style="font-size:23px">按需读法</h2><p>只读命中技能的目录。快，但必须确认支持文件里没有漏掉审批门。</p><div class="swatches"><i style="background:#5f5f59"></i><i style="background:#6b55b3"></i><i style="background:#de7c93"></i><i style="background:#2f5a2e"></i><i style="background:#8e2a24"></i><i style="background:#1e2f7e"></i><i style="background:#d9a532"></i></div></div></div>
 <div class="slot"><span class="ghosttag">footer · 尾注</span><div class="body"><footer style="border:none;padding:0;color:var(--muted);font:12.5px 'JetBrains Mono',ui-monospace,monospace">wish-coding-skills · 主入口 + 12 技能目录 · 读完整条链才算加载完成</footer></div></div>
 </main>
-<div id="marquee"></div>
-<div id="hint">按住鼠标左键拖出选择框 —— 框住虚线区域，内容就会渲染出来</div>
+<div id="hint">往下滚动 —— 虚拟光标会替你框选，内容随之渲染</div>
 <div id="count">已框出 <b id="litn">0</b> / 10</div>
 <script>
 (function(){
-  const slots = Array.from(document.querySelectorAll(".slot"));
-  const mq = document.getElementById("marquee");
-  const hint = document.getElementById("hint");
-  const litn = document.getElementById("litn");
-  const TOTAL = slots.length;
-  let dragging = false, sx = 0, sy = 0, revealed = 0;
-  document.addEventListener("mousedown", function(e){
-    if (e.button !== 0) return;
-    dragging = true; sx = e.clientX; sy = e.clientY;
+  var slots = Array.prototype.slice.call(document.querySelectorAll(".slot"));
+  var TOTAL = slots.length;
+  var NC = 3;
+  var cursors = [];
+  for (var i = 0; i < NC; i++) {
+    cursors.push({ el: document.getElementById("vcur" + i), mq: document.getElementById("vmq" + i), queue: [], busy: false });
+  }
+  var litn = document.getElementById("litn");
+  var hint = document.getElementById("hint");
+  var count = document.getElementById("count");
+  var revealed = 0, finished = false;
+  function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+  function setMq(mq, l, t, w, h){ mq.style.left = l + "px"; mq.style.top = t + "px"; mq.style.width = w + "px"; mq.style.height = h + "px"; }
+
+  async function play(c, s){
+    c.el.classList.remove("idle");
+    c.el.style.transition = "transform .6s cubic-bezier(.33,1,.68,1)";
+    var r = s.getBoundingClientRect();
+    c.el.style.transform = "translate(" + (r.left + 14) + "px," + Math.max(8, r.top - 36) + "px)";
+    await wait(680);
+    s.classList.add("aim");
+    var mq = c.mq;
+    mq.style.transition = "none";
+    setMq(mq, r.left + 8, r.top + 8, 0, 0);
     mq.style.display = "block";
-    mq.style.left = sx + "px"; mq.style.top = sy + "px";
-    mq.style.width = "0px"; mq.style.height = "0px";
-    e.preventDefault();
-  });
-  document.addEventListener("mousemove", function(e){
-    if (!dragging) return;
-    const x = Math.min(sx, e.clientX), y = Math.min(sy, e.clientY);
-    const w = Math.abs(e.clientX - sx), h = Math.abs(e.clientY - sy);
-    mq.style.left = x + "px"; mq.style.top = y + "px";
-    mq.style.width = w + "px"; mq.style.height = h + "px";
-    slots.forEach(function(s){
-      if (s.classList.contains("lit")) return;
-      const r = s.getBoundingClientRect();
-      const hit = !(r.right < x || r.left > x + w || r.bottom < y || r.top > y + h);
-      s.classList.toggle("aim", hit);
-    });
-  });
-  document.addEventListener("mouseup", function(){
-    if (!dragging) return;
-    dragging = false;
+    void mq.offsetWidth;
+    mq.style.transition = "left .45s ease,top .45s ease,width .45s ease,height .45s ease";
+    setMq(mq, r.left + 4, r.top + 4, Math.max(0, r.width - 8), Math.max(0, r.height - 8));
+    await wait(520);
+    c.el.style.transform = "translate(" + (r.left + r.width - 12) + "px," + (r.top + r.height - 8) + "px)";
+    await wait(260);
+    s.classList.remove("aim");
+    s.classList.add("lit");
     mq.style.display = "none";
-    const aims = slots.filter(function(s){ return s.classList.contains("aim"); });
-    aims.forEach(function(s, i){
-      setTimeout(function(){
-        s.classList.remove("aim");
-        s.classList.add("lit");
-        revealed++;
-        litn.textContent = revealed;
-      }, i * 140);
+    revealed++;
+    litn.textContent = revealed;
+    if (revealed === 1) hint.classList.add("gone");
+    if (revealed === TOTAL && !finished) { finished = true; setTimeout(finishCursors, 900); }
+    await wait(380);
+  }
+
+  function finishCursors(){
+    cursors.forEach(function(c){
+      c.mq.remove();
+      c.el.style.transition = "opacity .7s ease";
+      c.el.style.opacity = "0";
     });
-    if (aims.length) hint.classList.add("gone");
-  });
+    setTimeout(function(){ cursors.forEach(function(c){ c.el.remove(); }); }, 800);
+    count.innerHTML = "全部框完 · " + TOTAL + " / " + TOTAL + " · 光标已退场";
+  }
+
+  function pump(ci){
+    var c = cursors[ci];
+    if (c.busy) return;
+    var s = c.queue.shift();
+    if (!s) return;
+    c.busy = true;
+    play(c, s).then(function(){ c.busy = false; pump(ci); });
+  }
+
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (!en.isIntersecting) return;
+      var s = en.target;
+      if (s.dataset.played) return;
+      s.dataset.played = "1";
+      io.unobserve(s);
+      var ci = slots.indexOf(s) % NC;
+      cursors[ci].queue.push(s);
+      setTimeout(function(){ pump(ci); }, 500);
+    });
+  }, { threshold: 0.25 });
+  slots.forEach(function(s){ io.observe(s); });
 })();
 </script>
 </body>
