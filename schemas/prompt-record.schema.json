@@ -1,0 +1,319 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:universal-ai-prompt-kit:schemas:prompt-record",
+  "title": "Prompt Resource Record",
+  "description": "Schema for a verified prompt, skill, or agent resource record. No demonstration records are included.",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "resource_type",
+    "category",
+    "source",
+    "dates",
+    "verification"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]+$",
+      "description": "Stable identifier. Assigned once, never reused, unchanged by renames."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "resource_type": {
+      "type": "string",
+      "enum": [
+        "prompt",
+        "skill",
+        "agent",
+        "workflow",
+        "documentation",
+        "dataset",
+        "other"
+      ]
+    },
+    "category": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subcategory": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "language": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "provider": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "model": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "author": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Alternative URLs, names, or former identifiers that resolve to this record."
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Free-form retrieval terms. Do not use tags as a substitute for category."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "active",
+        "deprecated",
+        "archived"
+      ],
+      "description": "Lifecycle state of the resource record."
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "canonical_url"
+      ],
+      "properties": {
+        "canonical_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "repository_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "commit_or_release": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "license": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "license_evidence_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        }
+      },
+      "additionalProperties": false
+    },
+    "dates": {
+      "type": "object",
+      "required": [
+        "published",
+        "updated",
+        "retrieved"
+      ],
+      "properties": {
+        "published": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "updated": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "released": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "description": "Date of the versioned artifact, distinct from publication and update dates."
+        },
+        "retrieved": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "additionalProperties": false
+    },
+    "intended_use": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "properties": {
+        "documented": {
+          "type": "boolean"
+        },
+        "tested": {
+          "type": "boolean"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "verification": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "URL_VERIFIED",
+          "SOURCE_VERIFIED",
+          "CONTENT_REVIEWED",
+          "HISTORY_REVIEWED",
+          "LICENSE_VERIFIED",
+          "COMPATIBILITY_DOCUMENTED",
+          "MODEL_TESTED",
+          "SECURITY_REVIEWED",
+          "NEEDS_REVIEW"
+        ]
+      }
+    },
+    "quality": {
+      "type": "object",
+      "properties": {
+        "score": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string",
+          "enum": [
+            "desk_review",
+            "empirical_test",
+            "unknown"
+          ],
+          "description": "A desk review score is not a benchmark result."
+        }
+      },
+      "additionalProperties": false
+    },
+    "safety": {
+      "type": "object",
+      "properties": {
+        "reviewed": {
+          "type": "boolean"
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "none",
+            "low",
+            "medium",
+            "high",
+            "critical",
+            "unknown"
+          ]
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "skill": {
+      "type": "object",
+      "description": "Present only when resource_type is skill.",
+      "properties": {
+        "directory": {
+          "type": "string"
+        },
+        "entry_point": {
+          "type": "string"
+        },
+        "supporting_files": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "lineage": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "content_classification": {
+      "type": "string",
+      "enum": [
+        "original",
+        "translation",
+        "summary",
+        "adaptation",
+        "metadata_only"
+      ]
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

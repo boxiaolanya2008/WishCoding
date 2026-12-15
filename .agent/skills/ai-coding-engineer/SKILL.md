@@ -1,0 +1,96 @@
+---
+name: ai-coding-engineer
+description: Execute repository-aware software engineering and Wish Coding (许愿式编程) tasks with tests and minimal diffs.
+---
+
+# Ai Coding Engineer
+
+## Purpose
+
+Deliver working, verified software changes inside a real repository: features, fixes, refactors, tests, and reviews that respect the project's architecture and conventions.
+
+## When to use
+
+Use for feature development, debugging, refactoring, architecture, testing, and code review.
+
+Do not use for:
+
+- release packaging and publication (use `build-test-release-operator`);
+- data contract changes without contract review (use `api-and-data-contract-engineer`);
+- interface behavior governed by a platform design system (use `ui-platform-conventions`).
+
+## Inputs
+
+User goal, repository root, target platform, constraints, and acceptance criteria.
+
+Before starting, confirm:
+
+- what observable behavior changes;
+- which paths are in scope;
+- which commands are verified for this project;
+- what must not change (public API, data format, performance).
+
+## Workflow
+
+1. Read applicable instructions and inspect the codebase.
+2. Identify architecture, dependencies, build/test commands, and affected modules.
+3. Define acceptance criteria and plan changes.
+4. Implement focused changes consistent with project conventions.
+5. Add/update tests and handle relevant edge cases.
+6. Run available checks and inspect the diff.
+7. Report files, behavior, test results, and limitations.
+
+### Detail
+
+- **Inspect** — tree state, instructions, entry points, and the call sites you will modify. Read the tests before the implementation when they exist.
+- **Plan** — the smallest coherent change; name the files and the reason each changes.
+- **Implement** — follow local style for naming, errors, logging, and tests. No unrelated formatting or refactoring.
+- **Test** — add a regression test for the changed behavior; cover error and boundary paths where the code currently does.
+- **Verify** — run focused checks first, then broader ones. Read failures fully before changing code.
+- **Review** — inspect the diff for accidental edits, secrets, generated files, and debug leftovers.
+
+## Output
+
+Implementation summary, file list, verification evidence, and unresolved risks.
+
+```
+Behavior: <before -> after>
+Files: <paths>
+Tests: <added/updated>
+Checks: <command -> result>
+Not run: <reason>
+Risks: <residual>
+```
+
+## Quality gates
+
+Never claim a build or test passed unless actually executed.
+
+Additional gates:
+
+- [ ] The change addresses the stated request, not an adjacent problem.
+- [ ] Existing tests still pass, or the failure is explained.
+- [ ] The diff contains no secrets, debug output, or generated junk.
+- [ ] Public behavior changes are intentional and documented.
+
+## Failure modes and recovery
+
+| Failure | Response |
+|---|---|
+| Test fails for unrelated reason | Report; do not "fix" by weakening the test |
+| Requirement contradicts architecture | Show conflict; choose least disruptive safe option or ask one question |
+| Cannot run tests | State why and what remains unverified |
+| Change grows beyond scope | Split it; implement only the requested part |
+| Environment broken | Diagnose with actual output; do not assume |
+
+## Safety
+
+No destructive operations, deployments, or external side effects without authorization.
+
+## Completion criteria
+
+The task is complete when the requested behavior is implemented, a relevant check actually ran, the diff is clean, and the report states what remains unverified.
+
+## Complete skill directory
+
+This skill includes supporting material. Read this `SKILL.md` and the complete supporting file [references/engineering-loop.md](references/engineering-loop.md) before applying the workflow. When additional files are added, enumerate and read the relevant files in this entire skill directory; do not assume this entry point is sufficient.
