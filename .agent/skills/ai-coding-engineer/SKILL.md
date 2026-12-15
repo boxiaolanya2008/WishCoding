@@ -95,4 +95,4 @@ The task is complete when the requested behavior is implemented, a relevant chec
 
 ## Complete skill directory
 
-This skill includes supporting material. Read this `SKILL.md` and the complete supporting file [references/engineering-loop.md](references/engineering-loop.md) before applying the workflow. When additional files are added, enumerate and read the relevant files in this entire skill directory; do not assume this entry point is sufficient.
+This skill includes supporting material. Read this `SKILL.md` and the complete supporting files [references/engineering-loop.md](references/engineering-loop.md) and [references/wish-to-product-spec.md](references/wish-to-product-spec.md) before applying the workflow. Use the specification reference when the wish asks to build a complete product or names a reference product ("make an X like Y"). When additional files are added, enumerate and read the relevant files in this entire skill directory; do not assume this entry point is sufficient.

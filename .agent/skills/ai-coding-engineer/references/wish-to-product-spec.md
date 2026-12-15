@@ -1,0 +1,61 @@
+# Wish-to-Product Specification
+
+Turn a one-sentence wish that names a reference product ("make an X like Y") into an executable product specification before any code is written. A product wish is a contract about behavior, not a topic.
+
+## When this applies
+
+Use when the wish asks to build a complete tool, app, or agent rather than change existing code — and especially when it names a reference product ("同款", "like Claude Code", "an alternative to X").
+
+## Step 1: Decompose the reference
+
+List what the reference product actually does, from its own documentation — not from memory. Every row needs a source.
+
+| Capability | Reference behavior (with source) | In scope? | Acceptance check |
+|---|---|---|---|
+
+Rules:
+
+- Verify the reference feature list against current official docs; record the retrieval date.
+- Mark each capability in-scope, out-of-scope, or deferred. "Same as X" without a boundary list is not a spec.
+- An acceptance check must be runnable or inspectable: a command, a file, an observed behavior.
+
+## Step 2: Classify capabilities by core tier
+
+| Tier | Meaning | Example (agent CLIs) |
+|---|---|---|
+| Core | Nothing works without it | request loop, tool execution, input/output |
+| Parity | Expected for the reference to count as "the same" | streaming, session history, permission prompts |
+| Extended | Differentiators that can lag | plugins, sub-agents, IDE integration |
+
+Deliver tier by tier. A Core-only build must be reported as partial parity, never as "done, same as X".
+
+## Step 3: Write the product contract
+
+Before implementation, fix in writing:
+
+- Command surface: exact invocations, flags, and modes.
+- Tool contracts: name, input schema, output shape, side effects, confirmation requirement.
+- State: what persists between turns/sessions and where.
+- Safety gates: which actions require confirmation; which are refused outright.
+- Failure behavior: what the user sees when the backend, network, or a tool fails.
+- Offline verifiability: how each acceptance check runs without the external dependency (mock mode, fake server, fixtures).
+
+## Step 4: Sequence the build
+
+1. Core loop with a deterministic offline harness (mock planner or fake server) — proves the loop before any real backend.
+2. Each Parity capability, each verified against its acceptance check.
+3. Extended capabilities last, or explicitly deferred with a written gap list.
+
+Every step ends with executed verification, per the engineering loop in [engineering-loop.md](engineering-loop.md). Never report a tier as delivered on the strength of code alone.
+
+## Step 5: Report parity honestly
+
+```
+Reference product: <name> — <doc source, retrieval date>
+Core: <delivered / partial / missing, with evidence>
+Parity: <per-capability status>
+Extended: <delivered / deferred>
+Verified gaps: <what still differs, with the acceptance check that proves it>
+```
+
+"If I can't name the gap, I can't claim parity." A one-sentence wish is fulfilled when every in-scope acceptance check has a recorded pass — not when the code compiles.
