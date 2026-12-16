@@ -3,9 +3,7 @@
 > [!NOTE]
 > in llm model run Wish Coding skills
 
-[skills-effect.md](skills-effect.md)
-
-[llm-prompt.md](SYSTEM-PROMPT.md)
+[skills-effect.md](skills-effect.md) [llm-prompt.md](SYSTEM-PROMPT.md)
 
 <div style="position: relative; max-width: 900px; margin: 0 auto;">
 <img src="image.png"
