@@ -5,6 +5,8 @@
 
 [skills-effect.md](skills-effect.md)
 
+[llm-prompt.md](SYSTEM-PROMPT.md)
+
 <div style="position: relative; max-width: 900px; margin: 0 auto;">
 <img src="image.png"
   style="width: 85%; border-radius: 12px;
